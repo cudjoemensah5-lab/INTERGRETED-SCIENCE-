@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASSCE 2024 – Integrated Science | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4A017;--dark-gold:#A07812;--green:#1B5E20;--red:#B71C1C;--blue:#0D47A1;
+  --kente1:#D4A017;--kente2:#1B5E20;--kente3:#B71C1C;--kente4:#0D47A1;--kente5:#FF8C00;
+  --bg:#FFF8E7;--card:#FFFDF4;--text:#1a1a1a;--muted:#5a5a5a;
+  --shadow:0 8px 32px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* KENTE STRIPE BORDER */
+.kente-border{height:10px;background:repeating-linear-gradient(90deg,var(--kente1) 0 20px,var(--kente2) 20px 40px,var(--kente3) 40px 60px,var(--kente4) 60px 80px,var(--kente5) 80px 100px)}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#1B5E20 0%,#2E7D32 40%,#D4A017 100%);color:#fff;padding:0}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;gap:16px;flex-wrap:wrap}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.logo-circle{width:70px;height:70px;border-radius:50%;background:var(--gold);border:4px solid #fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:9px;font-weight:900;color:#1B5E20;text-align:center;line-height:1.1;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.logo-circle svg{width:58px;height:58px}
+.logo-text h1{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;text-shadow:1px 2px 4px rgba(0,0,0,.4)}
+.logo-text p{font-size:.78rem;opacity:.85;letter-spacing:.5px}
+.header-info{text-align:right}
+.header-info h2{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+.header-info p{font-size:.78rem;opacity:.85}
+.timer-bar{background:rgba(0,0,0,.25);padding:10px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#timer-display{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#FFE082;letter-spacing:3px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.timer-label{font-size:.8rem;opacity:.8}
+#progress-bar-wrap{flex:1;max-width:400px;background:rgba(255,255,255,.2);border-radius:20px;height:12px;overflow:hidden}
+#progress-bar{height:100%;background:linear-gradient(90deg,#4CAF50,#FFD700);border-radius:20px;transition:width .4s;width:0%}
+
+/* SCREENS */
+.screen{display:none;animation:fadeIn .4s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* PASSWORD SCREEN */
+#pw-screen{min-height:100vh;display:none;align-items:center;justify-content:center;background:linear-gradient(135deg,#1B5E20,#D4A017)}
+#pw-screen.active{display:flex}
+.pw-card{background:#fff;border-radius:20px;padding:40px;width:100%;max-width:420px;box-shadow:var(--shadow);text-align:center}
+.pw-card h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:#1B5E20;margin-bottom:8px}
+.pw-card p{color:var(--muted);margin-bottom:24px;font-size:.9rem}
+.adinkra-icon{font-size:3rem;margin-bottom:16px}
+
+/* REGISTRATION */
+#reg-screen{padding:20px;max-width:700px;margin:0 auto}
+.reg-card{background:var(--card);border-radius:20px;padding:36px;box-shadow:var(--shadow);border:2px solid var(--gold)}
+.reg-card h2{font-family:'Playfair Display',serif;font-size:1.7rem;color:#1B5E20;margin-bottom:6px;text-align:center}
+.reg-card p{text-align:center;color:var(--muted);margin-bottom:28px;font-size:.9rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+label{font-weight:700;font-size:.85rem;color:#1B5E20}
+input,select,textarea{padding:12px 14px;border:2px solid #ddd;border-radius:10px;font-size:.95rem;font-family:'Nunito',sans-serif;transition:border-color .2s;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,.15)}
+
+/* BUTTONS */
+.btn{padding:13px 28px;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn-primary{background:linear-gradient(135deg,#1B5E20,#2E7D32);color:#fff;box-shadow:0 4px 16px rgba(27,94,32,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,94,32,.5)}
+.btn-gold{background:linear-gradient(135deg,#D4A017,#F4C430);color:#1a1a1a;box-shadow:0 4px 16px rgba(212,160,23,.4)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-red{background:linear-gradient(135deg,#B71C1C,#C62828);color:#fff}
+.btn-danger{background:linear-gradient(135deg,#F57F17,#E65100);color:#fff}
+.btn-wa{background:#25D366;color:#fff}
+.btn-gm{background:#EA4335;color:#fff}
+.btn-print{background:linear-gradient(135deg,#1565C0,#1976D2);color:#fff}
+.btn-block{width:100%;margin-top:10px}
+.btn-sm{padding:9px 18px;font-size:.88rem}
+
+/* EXAM AREA */
+#exam-screen{padding:20px;max-width:900px;margin:0 auto}
+.section-header{background:linear-gradient(135deg,#1B5E20,#2E7D32);color:#fff;border-radius:16px 16px 0 0;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.section-header h3{font-family:'Playfair Display',serif;font-size:1.3rem}
+.section-badge{background:var(--gold);color:#1a1a1a;padding:5px 14px;border-radius:20px;font-size:.8rem;font-weight:800}
+.exam-card{background:var(--card);border-radius:0 0 16px 16px;box-shadow:var(--shadow);border:2px solid #e0d4b0;border-top:none;margin-bottom:24px;overflow:hidden}
+
+/* MCQ ONE AT A TIME */
+.mcq-question{padding:28px}
+.q-counter{font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.q-text{font-size:1.05rem;font-weight:700;line-height:1.6;margin-bottom:20px;color:#1a1a1a}
+.options-list{display:flex;flex-direction:column;gap:10px}
+.option-btn{padding:13px 18px;border:2px solid #e0d0a0;border-radius:12px;background:#FFF8E1;cursor:pointer;text-align:left;font-family:'Nunito',sans-serif;font-size:.95rem;font-weight:600;transition:all .2s;display:flex;align-items:center;gap:12px}
+.option-btn:hover{border-color:var(--gold);background:#FFF3CD;transform:translateX(4px)}
+.option-btn.selected{border-color:#1B5E20;background:#E8F5E9;color:#1B5E20}
+.option-letter{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1a1a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;flex-shrink:0}
+.nav-btns{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:#F9F5E9;border-top:1px solid #e0d4b0;gap:10px;flex-wrap:wrap}
+.q-dots{display:flex;gap:6px;flex-wrap:wrap;padding:16px 28px}
+.q-dot{width:26px;height:26px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;cursor:default;border:2px solid transparent}
+.q-dot.answered{background:#1B5E20;color:#fff}
+.q-dot.current{border-color:var(--gold);background:#FFF3CD;color:#1a1a1a}
+
+/* THEORY */
+.theory-section{padding:24px}
+.theory-q{background:#FFF8E7;border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:18px;margin-bottom:18px}
+.theory-q-num{font-size:.8rem;font-weight:800;color:var(--dark-gold);text-transform:uppercase;margin-bottom:6px}
+.theory-q-text{font-weight:700;line-height:1.7;margin-bottom:12px;font-size:.95rem}
+.theory-q-text ul{padding-left:20px;margin-top:6px}
+.theory-q-text li{margin-bottom:4px}
+.sub-parts{display:flex;flex-direction:column;gap:10px}
+.sub-part{background:#fff;border-radius:8px;padding:14px;border:1px solid #e0d4b0}
+.sub-part label{font-weight:700;color:#1B5E20;display:block;margin-bottom:6px;font-size:.9rem}
+.sub-part textarea{width:100%;min-height:80px;resize:vertical;font-size:.9rem}
+
+/* TOOLS */
+#tools-panel{position:fixed;right:16px;bottom:80px;display:flex;flex-direction:column;gap:10px;z-index:100}
+.tool-btn{width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;font-size:1.2rem;box-shadow:var(--shadow);transition:all .2s;display:flex;align-items:center;justify-content:center}
+.tool-btn:hover{transform:scale(1.12)}
+#calc-toggle{background:var(--gold);color:#1a1a1a}
+#periodic-toggle{background:#1B5E20;color:#fff;font-size:.7rem;font-weight:800}
+#formula-toggle{background:#0D47A1;color:#fff;font-size:.75rem;font-weight:800}
+
+/* CALCULATOR */
+#calculator{position:fixed;right:80px;bottom:80px;background:#1a1a1a;border-radius:16px;padding:16px;box-shadow:var(--shadow);z-index:200;display:none;width:240px}
+#calculator.open{display:block}
+#calc-display{background:#000;color:#4CAF50;font-family:monospace;font-size:1.4rem;padding:10px 12px;border-radius:8px;text-align:right;margin-bottom:10px;word-break:break-all;min-height:50px}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc-btn{padding:10px;border:none;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.9rem;transition:all .15s}
+.calc-btn:active{transform:scale(.94)}
+.calc-num{background:#2a2a2a;color:#fff}
+.calc-op{background:#D4A017;color:#1a1a1a}
+.calc-eq{background:#1B5E20;color:#fff}
+.calc-ac{background:#B71C1C;color:#fff}
+.calc-sci{background:#0D47A1;color:#fff;font-size:.75rem}
+
+/* PERIODIC TABLE MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;max-width:95vw;max-height:90vh;overflow:auto;padding:24px;box-shadow:var(--shadow)}
+.modal-box h3{font-family:'Playfair Display',serif;color:#1B5E20;margin-bottom:16px;font-size:1.3rem}
+
+/* PERIODIC TABLE */
+.pt-grid{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;font-size:.55rem;min-width:600px}
+.pt-cell{padding:3px 2px;border-radius:3px;text-align:center;cursor:default;line-height:1.2}
+.pt-cell .num{font-size:.45rem;color:#666}
+.pt-cell .sym{font-weight:800;font-size:.75rem}
+.pt-cell .name{font-size:.4rem;overflow:hidden;white-space:nowrap}
+.alkali{background:#FF8A65}
+.alkaline{background:#FFD54F}
+.transition{background:#81C784}
+.post{background:#64B5F6}
+.metalloid{background:#CE93D8}
+.nonmetal{background:#80DEEA}
+.halogen{background:#F48FB1}
+.noble{background:#B0BEC5}
+.lanthanide{background:#FFCC80}
+.actinide{background:#EF9A9A}
+
+/* FORMULAS */
+.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formula-card{background:#E8F5E9;border-radius:10px;padding:12px;border-left:4px solid #1B5E20}
+.formula-card h4{font-size:.8rem;color:#1B5E20;font-weight:800;margin-bottom:6px}
+.formula-card p{font-size:.85rem;font-family:'Kalam',cursive;line-height:1.8}
+
+/* MID-EXAM POPUP */
+#mid-popup{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:500;display:none;align-items:center;justify-content:center}
+#mid-popup.show{display:flex;animation:fadeIn .4s}
+.mid-card{background:linear-gradient(135deg,#1B5E20,#D4A017);border-radius:24px;padding:36px;max-width:420px;text-align:center;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative}
+.mid-card .adinkra{font-size:3rem;margin-bottom:8px}
+.mid-card h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:10px}
+.mid-card p{opacity:.9;line-height:1.7;margin-bottom:8px;font-size:.95rem}
+.mid-card .ewe{font-style:italic;font-size:.85rem;opacity:.8;margin-bottom:20px}
+
+/* RESULTS */
+#result-screen{padding:20px;max-width:800px;margin:0 auto}
+.result-header{text-align:center;background:linear-gradient(135deg,#1B5E20,#D4A017);color:#fff;border-radius:20px;padding:36px;margin-bottom:24px}
+.result-header h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:8px}
+.score-circle{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.15);border:5px solid rgba(255,255,255,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:16px auto}
+.score-pct{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900}
+.grade-badge{display:inline-block;padding:8px 30px;border-radius:30px;font-size:1.5rem;font-weight:900;font-family:'Playfair Display',serif;margin:12px 0}
+.grade-A{background:#FFD700;color:#1a1a1a}
+.grade-B{background:#4CAF50;color:#fff}
+.grade-C{background:#2196F3;color:#fff}
+.grade-D{background:#FF9800;color:#fff}
+.grade-F{background:#f44336;color:#fff}
+.quote-box{background:rgba(255,255,255,.12);border-radius:12px;padding:16px 20px;margin-top:16px;border-left:4px solid rgba(255,255,255,.6)}
+.quote-box p{font-style:italic;line-height:1.7;font-size:.95rem}
+.quote-box .credit{font-size:.75rem;opacity:.7;margin-top:6px;font-weight:700}
+.result-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.result-card{background:var(--card);border-radius:14px;padding:18px;box-shadow:var(--shadow);border:1px solid #e0d4b0;text-align:center}
+.result-card h4{font-size:.8rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:6px}
+.result-card .val{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#1B5E20}
+.share-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.marking-scheme{background:var(--card);border-radius:14px;padding:20px;box-shadow:var(--shadow);border:2px solid var(--gold)}
+.marking-scheme h3{font-family:'Playfair Display',serif;color:#1B5E20;margin-bottom:16px;font-size:1.3rem}
+.answer-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #f0e8d0}
+.answer-item:last-child{border-bottom:none}
+.ans-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.ans-correct{background:#E8F5E9;color:#1B5E20}
+.ans-wrong{background:#FFEBEE;color:#B71C1C}
+.ans-detail{flex:1;font-size:.88rem}
+.ans-detail strong{display:block;font-size:.82rem;margin-bottom:2px}
+
+/* PRINT */
+#print-section{display:none}
+@media print{
+  body>*:not(#print-section){display:none!important}
+  #print-section{display:block!important}
+  .no-print{display:none!important}
+}
+.print-header{text-align:center;margin-bottom:20px;border-bottom:3px double #1B5E20;padding-bottom:16px}
+.print-header h1{font-family:'Playfair Display',serif;font-size:1.4rem;color:#1B5E20}
+.print-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-size:.9rem}
+.print-q{margin-bottom:10px;font-size:.9rem}
+.print-blank{border-bottom:1px solid #999;margin-top:20px;min-height:40px}
+
+/* SECURITY TOAST */
+#sec-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#B71C1C;color:#fff;padding:12px 28px;border-radius:12px;font-weight:700;z-index:9999;display:none;animation:toastIn .3s ease;font-size:.95rem;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+@keyframes toastIn{from{top:-60px;opacity:0}to{top:20px;opacity:1}}
+
+/* FOOTER */
+footer{background:#1B5E20;color:rgba(255,255,255,.85);text-align:center;padding:16px;font-size:.82rem;margin-top:32px}
+footer strong{color:var(--gold)}
+
+/* VIOLATION COUNT */
+#viol-bar{position:fixed;top:0;left:0;right:0;z-index:1000;display:none;background:rgba(183,28,28,.95);color:#fff;text-align:center;padding:8px;font-size:.9rem;font-weight:700}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .form-grid{grid-template-columns:1fr}
+  .result-cards{grid-template-columns:1fr}
+  .formula-grid{grid-template-columns:1fr}
+  .header-top{flex-direction:column;text-align:center}
+  .header-info{text-align:center}
+  #tools-panel{right:8px;bottom:70px}
+}
+
+/* KENTE PATTERN decorative */
+.kente-divider{height:6px;background:repeating-linear-gradient(90deg,#D4A017 0 12px,#1B5E20 12px 24px,#B71C1C 24px 36px,#0D47A1 36px 48px);border-radius:3px;margin:16px 0}
+
+.instructions-box{background:#E8F5E9;border:2px solid #1B5E20;border-radius:12px;padding:16px;margin-bottom:20px;font-size:.88rem}
+.instructions-box h4{color:#1B5E20;font-weight:800;margin-bottom:8px}
+.instructions-box ul{padding-left:18px}
+.instructions-box li{margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<!-- VIOLATION BAR -->
+<div id="viol-bar">⚠️ SECURITY VIOLATION <span id="viol-count">0</span>/3 — 3rd violation = AUTO-SUBMIT</div>
+
+<!-- SECURITY TOAST -->
+<div id="sec-toast" id="sec-toast"></div>
+
+<!-- KENTE TOP BORDER -->
+<div class="kente-border"></div>
+
+<!-- HEADER (shown during exam) -->
+<header id="main-header" style="display:none">
+  <div class="header-top">
+    <div class="logo-wrap">
+      <div class="logo-circle">
+        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <!-- Adinkra-inspired book/star logo -->
+          <circle cx="30" cy="30" r="28" fill="#1B5E20" stroke="#D4A017" stroke-width="3"/>
+          <!-- Open book -->
+          <rect x="12" y="22" width="17" height="16" rx="2" fill="#D4A017"/>
+          <rect x="31" y="22" width="17" height="16" rx="2" fill="#FFF8E7"/>
+          <line x1="30" y1="22" x2="30" y2="38" stroke="#1B5E20" stroke-width="1.5"/>
+          <!-- Stars -->
+          <text x="30" y="18" text-anchor="middle" font-size="7" fill="#FFD700">★ ★ ★</text>
+          <!-- Text -->
+          <text x="30" y="48" text-anchor="middle" font-size="5" fill="#FFD700" font-weight="bold">HangOut</text>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <h1>HangOut Publications</h1>
+        <p>WASSCE 2024 · Integrated Science</p>
+      </div>
+    </div>
+    <div class="header-info">
+      <h2>SC 517103 / SC5172 / SC5173</h2>
+      <p id="student-label-header">Candidate: —</p>
+    </div>
+  </div>
+  <div class="timer-bar">
+    <div>
+      <div class="timer-label">⏱ TIME REMAINING</div>
+      <div id="timer-display">60:00</div>
+    </div>
+    <div id="progress-bar-wrap">
+      <div id="progress-bar"></div>
+    </div>
+    <div style="font-size:.82rem;opacity:.8;text-align:right">
+      <span id="answered-count">0</span> answered<br>
+      <span id="total-q-count">50</span> total
+    </div>
+  </div>
+</header>
+
+<!-- ===== PASSWORD SCREEN ===== -->
+<div id="pw-screen" class="screen active">
+  <div class="pw-card">
+    <div class="adinkra-icon">🌍</div>
+    <h2>WASSCE Integrated Science</h2>
+    <p>Enter the exam password provided by your teacher to proceed.</p>
+    <div class="kente-divider"></div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label>Exam Password</label>
+      <input type="password" id="pw-input" placeholder="Enter password..." onkeydown="if(event.key==='Enter')checkPW()">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="checkPW()">🔓 Unlock Exam</button>
+    <p style="margin-top:16px;font-size:.75rem;color:var(--muted)">Default password: <strong>WASSCE2024</strong></p>
+    <div style="margin-top:24px;font-size:.75rem;color:var(--muted)">
+      <strong style="color:#1B5E20">HangOut Publications</strong> · UPSA · Ghana<br>
+      <em>"Excellence in Education"</em>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTRATION SCREEN ===== -->
+<div id="reg-screen" class="screen" style="display:none;padding-top:24px">
+  <div class="reg-card">
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="font-size:2.5rem">🏫</div>
+      <h2>Candidate Registration</h2>
+      <p>Fill in your details accurately before beginning the examination</p>
+    </div>
+    <div class="kente-divider"></div>
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Full Name (Surname first)</label>
+        <input type="text" id="reg-name" placeholder="e.g. MENSAH John Kwame" style="text-transform:uppercase">
+      </div>
+      <div class="form-group">
+        <label>Index Number</label>
+        <input type="text" id="reg-index" placeholder="e.g. 7102143958">
+      </div>
+      <div class="form-group">
+        <label>School Name</label>
+        <input type="text" id="reg-school" placeholder="e.g. Achimota School">
+      </div>
+      <div class="form-group full">
+        <label>Programme / Course (SHS Ghana)</label>
+        <select id="reg-programme">
+          <option value="">-- Select Your Programme --</option>
+          <optgroup label="Science">
+            <option>General Science</option>
+            <option>Science (Physics, Chemistry, Biology)</option>
+            <option>Science (Physics, Chemistry, Elective Maths)</option>
+            <option>Agricultural Science</option>
+          </optgroup>
+          <optgroup label="Business">
+            <option>Business (Accounting)</option>
+            <option>Business (Marketing)</option>
+            <option>Business (Management in Living)</option>
+            <option>Business (Secretaryship)</option>
+          </optgroup>
+          <optgroup label="Arts">
+            <option>General Arts (History)</option>
+            <option>General Arts (Geography)</option>
+            <option>General Arts (Economics)</option>
+            <option>General Arts (Government)</option>
+            <option>Visual Arts</option>
+            <option>Home Economics</option>
+          </optgroup>
+          <optgroup label="Technical/Vocational">
+            <option>Technical (Building Construction)</option>
+            <option>Technical (Electrical/Electronics)</option>
+            <option>Technical (Mechanical Engineering)</option>
+            <option>Technical (Auto Mechanics)</option>
+            <option>Vocational (Catering)</option>
+            <option>Vocational (Fashion &amp; Design)</option>
+            <option>Vocational (Hospitality)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Class / Year Group</label>
+        <select id="reg-class">
+          <option>SHS 3</option><option>SHS 2</option><option>SHS 1</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="reg-date">
+      </div>
+    </div>
+    <div class="instructions-box" style="margin-top:20px">
+      <h4>📋 Instructions to Candidates</h4>
+      <ul>
+        <li>Paper 1 (Objectives): 50 MCQ questions — answer ONE AT A TIME, NO going back</li>
+        <li>Paper 2 (Essay): Answer 4 out of 6 questions</li>
+        <li>Paper 3 (Practical): Answer all questions</li>
+        <li>Total time: 60 minutes. The exam auto-submits when time expires.</li>
+        <li>Tab switching, screenshots, right-clicks & copy/paste are disabled.</li>
+        <li>3 security violations = automatic exam submission.</li>
+        <li>Use the built-in scientific calculator and formula sheet provided.</li>
+      </ul>
+    </div>
+    <button class="btn btn-primary btn-block" style="margin-top:20px;font-size:1.1rem" onclick="startExam()">📝 Begin Examination</button>
+  </div>
+</div>
+
+<!-- ===== EXAM SCREEN ===== -->
+<div id="exam-screen" class="screen" style="display:none">
+  <!-- PAPER 1: OBJECTIVES -->
+  <div id="paper1-section">
+    <div class="section-header">
+      <h3>📋 PAPER 1 — OBJECTIVES (50 Marks)</h3>
+      <span class="section-badge">1 HOUR</span>
+    </div>
+    <div class="exam-card">
+      <div class="q-dots" id="q-dots"></div>
+      <div id="mcq-area" class="mcq-question">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="nav-btns">
+        <span style="font-size:.85rem;color:var(--muted)">Once you proceed, you cannot go back.</span>
+        <button class="btn btn-gold" id="next-btn" onclick="nextMCQ()">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAPER 2: ESSAY (shown after MCQ) -->
+  <div id="paper2-section" style="display:none">
+    <div class="section-header">
+      <h3>✍️ PAPER 2 — ESSAY (80 Marks)</h3>
+      <span class="section-badge">Answer 4 of 6</span>
+    </div>
+    <div class="exam-card theory-section" id="essay-area"></div>
+  </div>
+
+  <!-- PAPER 3: PRACTICAL (shown after Essay) -->
+  <div id="paper3-section" style="display:none">
+    <div class="section-header">
+      <h3>🔬 PAPER 3 — PRACTICAL WORK (60 Marks)</h3>
+      <span class="section-badge">Answer All</span>
+    </div>
+    <div class="exam-card theory-section" id="practical-area"></div>
+  </div>
+
+  <!-- SUBMIT BUTTON -->
+  <div id="submit-area" style="display:none;margin:20px 0;text-align:center">
+    <div class="kente-divider"></div>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px">Review your answers before submitting. Once submitted, you cannot retake this exam.</p>
+    <button class="btn btn-danger" style="font-size:1.1rem;padding:16px 40px" onclick="submitExam()">
+      ✅ Submit Examination
+    </button>
+  </div>
+</div>
+
+<!-- ===== RESULT SCREEN ===== -->
+<div id="result-screen" class="screen" style="display:none">
+  <div class="result-header">
+    <div style="font-size:1.5rem;margin-bottom:8px">🎓 EXAMINATION RESULTS</div>
+    <h2>WASSCE 2024 – Integrated Science</h2>
+    <p id="res-student-name" style="font-size:1rem;opacity:.85;margin-bottom:4px"></p>
+    <p id="res-student-info" style="font-size:.85rem;opacity:.7"></p>
+    <div class="score-circle">
+      <span class="score-pct" id="res-pct">—</span>
+      <span style="font-size:.75rem;opacity:.7">Score</span>
+    </div>
+    <div id="res-grade-badge"></div>
+    <div class="quote-box" id="res-quote"></div>
+  </div>
+
+  <div class="result-cards">
+    <div class="result-card">
+      <h4>Objectives Score</h4>
+      <div class="val" id="res-obj-score">—/50</div>
+    </div>
+    <div class="result-card">
+      <h4>Time Used</h4>
+      <div class="val" id="res-time">—</div>
+    </div>
+    <div class="result-card">
+      <h4>Correct Answers</h4>
+      <div class="val" id="res-correct">—</div>
+    </div>
+    <div class="result-card">
+      <h4>Wrong Answers</h4>
+      <div class="val" id="res-wrong">—</div>
+    </div>
+  </div>
+
+  <div class="share-btns">
+    <button class="btn btn-wa" onclick="shareWhatsApp()">📱 Send to Teacher via WhatsApp</button>
+    <button class="btn btn-gm" onclick="shareGmail()">📧 Send to Teacher via Gmail</button>
+    <button class="btn btn-print" onclick="printResult()">🖨️ Print Results & Full Paper</button>
+  </div>
+
+  <div class="marking-scheme">
+    <h3>📖 Marking Scheme — Correct Answers</h3>
+    <div id="marking-scheme-content"></div>
+  </div>
+</div>
+
+<!-- ===== PRINT SECTION ===== -->
+<div id="print-section">
+  <!-- Populated by JS -->
+</div>
+
+<!-- TOOLS PANEL (floating) -->
+<div id="tools-panel" style="display:none">
+  <button class="tool-btn" id="calc-toggle" onclick="toggleCalc()" title="Scientific Calculator">🔢</button>
+  <button class="tool-btn" id="periodic-toggle" onclick="openPeriodic()" title="Periodic Table">PT</button>
+  <button class="tool-btn" id="formula-toggle" onclick="openFormulas()" title="Formula Sheet">F=</button>
+</div>
+
+<!-- CALCULATOR -->
+<div id="calculator">
+  <div id="calc-display">0</div>
+  <div class="calc-grid">
+    <button class="calc-btn calc-ac" onclick="calcAC()">AC</button>
+    <button class="calc-btn calc-op" onclick="calcOp('±')">±</button>
+    <button class="calc-btn calc-op" onclick="calcOp('%')">%</button>
+    <button class="calc-btn calc-op" onclick="calcOp('÷')">÷</button>
+    <button class="calc-btn calc-num" onclick="calcNum('7')">7</button>
+    <button class="calc-btn calc-num" onclick="calcNum('8')">8</button>
+    <button class="calc-btn calc-num" onclick="calcNum('9')">9</button>
+    <button class="calc-btn calc-op" onclick="calcOp('×')">×</button>
+    <button class="calc-btn calc-num" onclick="calcNum('4')">4</button>
+    <button class="calc-btn calc-num" onclick="calcNum('5')">5</button>
+    <button class="calc-btn calc-num" onclick="calcNum('6')">6</button>
+    <button class="calc-btn calc-op" onclick="calcOp('−')">−</button>
+    <button class="calc-btn calc-num" onclick="calcNum('1')">1</button>
+    <button class="calc-btn calc-num" onclick="calcNum('2')">2</button>
+    <button class="calc-btn calc-num" onclick="calcNum('3')">3</button>
+    <button class="calc-btn calc-op" onclick="calcOp('+')">+</button>
+    <button class="calc-btn calc-sci" onclick="calcSci('sin')">sin</button>
+    <button class="calc-btn calc-sci" onclick="calcSci('cos')">cos</button>
+    <button class="calc-btn calc-sci" onclick="calcSci('tan')">tan</button>
+    <button class="calc-btn calc-op" onclick="calcOp('√')">√</button>
+    <button class="calc-btn calc-sci" onclick="calcSci('log')">log</button>
+    <button class="calc-btn calc-sci" onclick="calcSci('ln')">ln</button>
+    <button class="calc-btn calc-num" onclick="calcNum('.')">.</button>
+    <button class="calc-btn calc-eq" onclick="calcEq()">=</button>
+    <button class="calc-btn calc-sci" onclick="calcSci('x²')">x²</button>
+    <button class="calc-btn calc-sci" onclick="calcSci('xⁿ')">xⁿ</button>
+    <button class="calc-btn calc-sci" onclick="calcSci('1/x')">1/x</button>
+    <button class="calc-btn calc-num" onclick="calcNum('0')">0</button>
+  </div>
+  <button class="btn btn-red btn-sm btn-block" style="margin-top:8px" onclick="toggleCalc()">Close</button>
+</div>
+
+<!-- PERIODIC TABLE MODAL -->
+<div class="modal-overlay" id="periodic-modal">
+  <div class="modal-box">
+    <h3>⚗️ Periodic Table of Elements</h3>
+    <div class="pt-grid" id="pt-grid"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:.7rem">
+      <span style="background:#FF8A65;padding:3px 8px;border-radius:4px">Alkali Metals</span>
+      <span style="background:#FFD54F;padding:3px 8px;border-radius:4px">Alkaline Earth</span>
+      <span style="background:#81C784;padding:3px 8px;border-radius:4px">Transition</span>
+      <span style="background:#64B5F6;padding:3px 8px;border-radius:4px">Post-Transition</span>
+      <span style="background:#CE93D8;padding:3px 8px;border-radius:4px">Metalloid</span>
+      <span style="background:#80DEEA;padding:3px 8px;border-radius:4px">Non-metal</span>
+      <span style="background:#F48FB1;padding:3px 8px;border-radius:4px">Halogen</span>
+      <span style="background:#B0BEC5;padding:3px 8px;border-radius:4px">Noble Gas</span>
+    </div>
+    <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeModal('periodic-modal')">Close</button>
+  </div>
+</div>
+
+<!-- FORMULA SHEET MODAL -->
+<div class="modal-overlay" id="formula-modal">
+  <div class="modal-box" style="max-width:700px">
+    <h3>📐 Integrated Science Formula Sheet</h3>
+    <div class="formula-grid" id="formula-grid"></div>
+    <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeModal('formula-modal')">Close</button>
+  </div>
+</div>
+
+<!-- MID-EXAM POPUP -->
+<div id="mid-popup">
+  <div class="mid-card">
+    <div class="adinkra">🌟</div>
+    <h3>Ɛnyɛ dua a wode to ase na ɛda (Akan Proverb)</h3>
+    <p>"It is not the tree planted at the base that falls." Keep going — you are stronger than you think!</p>
+    <p class="ewe">(Ewe: "Ame si dzina le asi me la, mate ŋu aɖo ame bubu o" — He who stands firm cannot be defeated)</p>
+    <p style="font-size:.85rem;opacity:.85">Take a deep breath. Read each question carefully. Write clearly and confidently. 💪</p>
+    <button class="btn btn-gold" onclick="closeMidPopup()">I'm Ready — Keep Writing! ✍️</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="kente-divider" style="max-width:400px;margin:0 auto 12px"></div>
+  <strong>HangOut Publications</strong> · UPSA · Accra, Ghana &nbsp;|&nbsp;
+  WASSCE 2024 Integrated Science &nbsp;|&nbsp;
+  SC 517103 / SC5172 / SC5173<br>
+  <em style="font-size:.72rem;opacity:.7">"Educating the Leaders of Tomorrow — Rooted in Ghanaian Excellence"</em>
+</footer>
+
+<!-- ALARM AUDIO (created via Web Audio API) -->
+<script>
+// ============================================================
+//  DATA — QUESTIONS
+// ============================================================
+
+const MCQ = [
+  {q:"Organic compounds are mostly",opts:["soluble in water","not inflammable","covalent","ionic"],ans:2},
+  {q:"Fifteen children from a class of 45 roll tongues. What percentage of the class are rollers?",opts:["25.3%","33.3%","35.3%","75.3%"],ans:1},
+  {q:"An electric bulb is rated 120 W and 240 V. Determine the current it draws from the mains.",opts:["0.5 A","0.6 A","1.0 A","2.0 A"],ans:0},
+  {q:"Which of the following organisms has neither a nucleus nor membrane bound organelles?",opts:["Bacteria","Mucor","Paramecium","Spirogyra"],ans:0},
+  {q:"Which of the following compounds is a hydrocarbon?",opts:["C₃H₈","C₆H₁₂O₆","CH₃CH₂OH","CH₃COCH₃"],ans:0},
+  {q:"Turgidity in plants is the result of",opts:["water entering the cells","water leaving the cells","withdrawal of cytoplasm from cell wall","diffusion of materials into the cells"],ans:0},
+  {q:"Mineral salts from the soil pass into the root hair cells by",opts:["tugor pressure","active transport","osmosis","capillarity"],ans:1},
+  {q:"For grafting to be successful, the scion and stock must be of the same",opts:["size","length","diameter","texture"],ans:3},
+  {q:`The IUPAC name of the compound whose structural formula is illustrated below is:<br><br>
+<div style="background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;margin:8px 0;display:inline-block">
+<svg viewBox="0 0 340 110" width="340" height="110" font-family="serif" font-size="14">
+  <!-- CH3 left -->
+  <text x="8" y="58" font-size="13" font-weight="bold">CH₃</text>
+  <!-- bond to C2 -->
+  <line x1="48" y1="54" x2="78" y2="54" stroke="#222" stroke-width="1.5"/>
+  <!-- C2 -->
+  <text x="80" y="58" font-size="13" font-weight="bold">C</text>
+  <!-- double bond to C3 -->
+  <line x1="90" y1="50" x2="130" y2="50" stroke="#222" stroke-width="1.5"/>
+  <line x1="90" y1="57" x2="130" y2="57" stroke="#222" stroke-width="1.5"/>
+  <!-- = sign label -->
+  <text x="105" y="46" font-size="11" fill="#555">═</text>
+  <!-- C3 -->
+  <text x="132" y="58" font-size="13" font-weight="bold">C</text>
+  <!-- bond to CH3 right -->
+  <line x1="142" y1="54" x2="172" y2="54" stroke="#222" stroke-width="1.5"/>
+  <!-- CH3 right -->
+  <text x="174" y="58" font-size="13" font-weight="bold">CH₃</text>
+  <!-- C2 down bond to CH3 substituent -->
+  <line x1="85" y1="60" x2="85" y2="85" stroke="#222" stroke-width="1.5"/>
+  <text x="72" y="100" font-size="12" font-weight="bold">CH₃</text>
+  <!-- C3 down bond to Cl substituent -->
+  <line x1="137" y1="60" x2="137" y2="85" stroke="#222" stroke-width="1.5"/>
+  <text x="130" y="100" font-size="12" font-weight="bold">Cl</text>
+  <!-- carbon labels -->
+  <text x="76" y="36" font-size="10" fill="#888">C₂</text>
+  <text x="133" y="36" font-size="10" fill="#888">C₃</text>
+</svg>
+</div>`,opts:["2-chloro-3-methylbut-2-ene","2-methyl-2-chlorobut-2-ene","2-chloro-3-methyl-2-butane","2-methyl-2-chloro-2-butyne"],ans:0},
+  {q:"An example of a wind instrument is",opts:["flute","guitar","violin","xylophone"],ans:0},
+  {q:"Fluid consists of",opts:["solid and liquid only","liquid and gas only","gas and solid only","liquid, solid and gas"],ans:1},
+  {q:"Living organisms which help to modify the physical and chemical composition of the soil are: I. earthworms, II. lichens, III. bacteria",opts:["I and II only","I and III only","II and III only","I, II and III"],ans:3},
+  {q:"Cowpea plants are used in crop rotation so that",opts:["grazing animals would not destroy crops","nitrates would be added to the soil","soil erosion could be checked","weeds would be suppressed"],ans:1},
+  {q:"A dibber is used for",opts:["dehusking","pruning","thinning","planting"],ans:3},
+  {q:"Which of the following compounds is a neutral oxide?",opts:["CO₂","NO₂","MgO","CO"],ans:3},
+  {q:"Energy output in a device is equal to work done",opts:["by the load","on the load","by the effort","on the effort"],ans:1},
+  {q:"The main function of the ileum in mammals is",opts:["digestion and assimilation","assimilation and absorption","digestion and absorption","ingestion and digestion"],ans:1},
+  {q:"An example of inorganic fertilizer is",opts:["compost","farmyard manure","green manure","urea"],ans:3},
+  {q:"Proteins are usually made up of",opts:["sulphur, carbon and nitrogen","carbon, hydrogen and nitrogen","carbon, hydrogen and oxygen","oxygen, carbon and sulphur"],ans:1},
+  {q:"Which statements about sea breeze are correct? I. during the day, II. during the night, III. as a result of convection currents",opts:["I and II only","I and III only","II and III only","I, II and III"],ans:1},
+  {q:"Examples of plants with rhizome are",opts:["ginger and fern","onion and ginger","yam and Irish potato","onion and ferns"],ans:0},
+  {q:"An agricultural system in which crops and animals are produced on the same piece of land at the same time is termed",opts:["continuous cropping","mixed cropping","mixed farming","pastoral farming"],ans:2},
+  {q:"Which of the following non-metals conducts electricity?",opts:["Diamond","Graphite","Silicon","Vanadium"],ans:1},
+  {q:"A characteristic feature of metamorphic and sedimentary rocks is that they are",opts:["crystalline in structure","non-crystalline in structure","glassy in appearance","metallic in appearance"],ans:1},
+  {q:"The management practice which makes the transport of farm animals easy is",opts:["castration","dehorning","identification","quarantine"],ans:1},
+  {q:"Which statements about compounds are correct? I. products of chemical combination, II. fixed ratio by mass, III. constituents keep individual properties",opts:["I and II only","I and III only","II and III only","I, II and III"],ans:0},
+  {q:"The number of electrons in the outermost shell of an element with atomic number 20 is",opts:["2","6","8","10"],ans:0},
+  {q:"Which of the following salts can cause temporary hardness in water?",opts:["Mg(HCO₃)₂","Fe₂(SO₄)₃","MgCl₂","CaSO₄"],ans:0},
+  {q:"Which component of the electromagnetic spectrum has the highest frequency?",opts:["Gamma rays","Infra-red radiations","Microwave","Ultraviolet radiations"],ans:0},
+  {q:"In mammals, the organ which deaminates excess amino acid to form urea is the",opts:["kidney","liver","pancreas","spleen"],ans:1},
+  {q:"The equivalent of 161 K in degree Celsius is",opts:["161°C","112°C","-112°C","-161°C"],ans:2},
+  {q:"The shape of the lens of the human eye is varied by the action of the",opts:["iris","pupil","ciliary muscle","suspensory ligament"],ans:2},
+  {q:"Maintenance ration provides farm animals with nutrients required for",opts:["egg production","vital body processes","growth and development","development and maturity"],ans:1},
+  {q:"The set-up used to separate water from ethanol should include",opts:["separating funnel","burette","condenser","volumetric flask"],ans:2},
+  {q:"Which of the following organelles is the site for protein synthesis?",opts:["Golgi body","Mitochondrion","Nucleus","Ribosome"],ans:3},
+  {q:"Fehling's solution is used in the laboratory to test for the presence of",opts:["fats","starch","reducing sugars","fatty acids"],ans:2},
+  {q:"The process by which liquid changes into vapour at a particular temperature is known as",opts:["boiling","condensation","evaporation","melting"],ans:0},
+  {q:"Which of the following quantities have both magnitude and direction? I. Displacement, II. Speed, III. Momentum",opts:["I and II only","I and III only","II and III only","I, II and III"],ans:1},
+  {q:"Two resistors each 5 Ω are connected in parallel. Determine their effective resistance.",opts:["2.5 Ω","6.4 Ω","10.0 Ω","25.0 Ω"],ans:0},
+  {q:"A gas that gives a pop sound with a flame is",opts:["ammonia","carbon (IV) oxide","hydrogen","nitrogen"],ans:2},
+  {q:"The neutrons and protons in the nucleus of an atom are collectively called",opts:["mass number","neutrons","nucleons","atomic number"],ans:2},
+  {q:"An example of a naturally occurring weak acid is",opts:["ammonia","citric acid","hydrochloric acid","nitric acid"],ans:1},
+  {q:"A person who suffers from myopia",opts:["cannot see at all","can see clearly from far","can see clearly objects closer","wears a converging lens for correction"],ans:2},
+  {q:"Which characteristics are correct about dairy cattle? I. large udder, II. long legs, III. wedged body",opts:["I and II only","I and III only","II and III only","I, II and III"],ans:3},
+  {q:"The layer of the atmosphere in which air travel is most convenient is",opts:["mesosphere","stratosphere","thermosphere","troposphere"],ans:1},
+  {q:"Breeds of fowl reared for the purpose of producing meat are called",opts:["broilers","chicks","hens","layers"],ans:0},
+  {q:"Which of the following processes uses solar energy? I. Drying materials, II. Generation of electricity, III. Heating of food substances",opts:["I and II only","I and III only","II and III only","I, II and III"],ans:3},
+  {q:"The angle of reflection of a ray is 40°. Determine the angle between the surface of the mirror and the ray.",opts:["40°","50°","80°","180°"],ans:1},
+  {q:"The major cause of post-harvest loss of stored millet in Ghana is",opts:["bird attack","insect attack","mechanical injury","high humidity"],ans:1},
+  {q:"Group of organs which form part of the central nervous system are the",opts:["brain, the eyes and the ears","brain and the spinal cord","brain, the ears and the spinal cord","eyes and the spinal cord"],ans:1},
+];
+
+const ESSAY_QUESTIONS = [
+  {
+    num:1,
+    parts:[
+      {label:"1(a)(i)", q:"What are chromosomes?", marks:2, type:"short"},
+      {label:"1(a)(ii)", q:"State THREE uses of DNA testing in humans.", marks:3, type:"short"},
+      {label:"1(b)(i)", q:"Name THREE noble gases present in the air.", marks:3, type:"short"},
+      {label:"1(b)(ii)", q:"Explain briefly why the noble gases are unreactive under normal conditions.", marks:2, type:"short"},
+      {label:"1(c)(i)", q:"Explain the term post harvest loss as used in crop production.", marks:2, type:"short"},
+      {label:"1(c)(ii)", q:"State THREE precautions farmers take to minimize post harvest losses of cereals in Ghana.", marks:3, type:"short"},
+      {label:"1(d)(i)", q:"What is an inductor as used in electronics?", marks:2, type:"short"},
+      {label:"1(d)(ii)", q:"State THREE applications of solar energy in everyday life.", marks:3, type:"short"},
+    ]
+  },
+  {
+    num:2,
+    parts:[
+      {label:"2(a)", q:"Give TWO examples of EACH of the following types of crops cultivated in Ghana: (i) stem tubers; (ii) root tubers; (iii) legumes.", marks:6, type:"medium"},
+      {label:"2(b)(i)", q:"Explain the term saponification.", marks:2, type:"short"},
+      {label:"2(b)(ii)", q:"State the observation that could be made when brine is added to the products of saponification.", marks:2, type:"short"},
+      {label:"2(c)(i)", q:"What is a reflex action?", marks:2, type:"short"},
+      {label:"2(c)(ii)", q:"Give THREE examples of reflex actions in the human body.", marks:3, type:"short"},
+      {label:"2(d)(i)", q:"State the law of conservation of energy.", marks:2, type:"short"},
+      {label:"2(d)(ii)", q:"A cement block of mass 25 kg is placed at a height of 10 m above the ground and pushed to fall. Calculate the velocity of the block just before it touches the ground. [g = 10 m s⁻²]", marks:3, type:"calc"},
+    ]
+  },
+  {
+    num:3,
+    parts:[
+      {label:"3(a)(i)", q:"State THREE causes of genetic variation in human population.", marks:3, type:"short"},
+      {label:"3(a)(ii)", q:"Give TWO ways in which genetic variation affects organisms.", marks:2, type:"short"},
+      {label:"3(b)(i)", q:"Explain the following terms associated with air movement: (α) Trade winds; (β) Storm.", marks:4, type:"medium"},
+      {label:"3(b)(ii)", q:"A storm moves at a speed of 2.0 × 10² m s⁻¹. It blows for 30 minutes at this constant speed. How far would the storm reach?", marks:2, type:"calc"},
+      {label:"3(c)(i)", q:"What are radioisotopes?", marks:2, type:"short"},
+      {label:"3(c)(ii)", q:"State THREE uses of radioisotopes.", marks:3, type:"short"},
+      {label:"3(d)", q:"State FOUR signs that a cow exhibits just before parturition.", marks:4, type:"short"},
+    ]
+  },
+  {
+    num:4,
+    parts:[
+      {label:"4(a)(i)", q:"What is an organic functional group?", marks:2, type:"short"},
+      {label:"4(a)(ii)", q:"Name the functional group of EACH of the following organic compounds: (α) HCOOH; (β) CH₃CH(OH)CH₃; (γ) CH₃CHCH₂.", marks:3, type:"short"},
+      {label:"4(b)(i)", q:"State TWO methods farmers adopt to control rodents on the farm.", marks:2, type:"short"},
+      {label:"4(b)(ii)", q:"Give ONE way in which EACH of the following factors is of importance when selecting a site for lettuce cultivation: (α) type of soil; (β) accessibility to site; (γ) topography.", marks:3, type:"short"},
+      {label:"4(c)(i)", q:"What is personal hygiene?", marks:2, type:"short"},
+      {label:"4(c)(ii)", q:"State THREE effects of poor personal hygiene on the individual.", marks:3, type:"short"},
+      {label:"4(d)(i)", q:"What is an electromagnet?", marks:2, type:"short"},
+      {label:"4(d)(ii)", q:"State THREE uses of electromagnets in everyday life.", marks:3, type:"short"},
+    ]
+  },
+  {
+    num:5,
+    parts:[
+      {label:"5(a)(i)", q:"Explain the term brooder house as used in poultry.", marks:2, type:"short"},
+      {label:"5(a)(ii)", q:"State THREE causes of cannibalism in poultry.", marks:3, type:"short"},
+      {label:"5(b)(i)", q:"What is a rainbow?", marks:2, type:"short"},
+      {label:"5(b)(ii)", q:"Explain briefly how a rainbow is formed.", marks:3, type:"short"},
+      {label:"5(c)(i)", q:"Name TWO types of interactions that exist in an ecosystem.", marks:2, type:"short"},
+      {label:"5(c)(ii)", q:"State THREE ways by which energy could be lost in a food chain.", marks:3, type:"short"},
+      {label:"5(d)(i)", q:"What is a solvent?", marks:2, type:"short"},
+      {label:"5(d)(ii)", q:"A solution was prepared by dissolving 20 g of NaOH in 500 cm³ of distilled water. Calculate the concentration of the solution in mol/dm³. [Na=23.0, O=16.0, H=1.0]", marks:3, type:"calc"},
+    ]
+  },
+  {
+    num:6,
+    parts:[
+      {label:"6(a)(i)", q:"Explain briefly how static electricity is produced.", marks:2, type:"short"},
+      {label:"6(a)(ii)", q:"Name TWO other sources of electric power generation apart from hydro and thermal.", marks:2, type:"short"},
+      {label:"6(b)(i)", q:"Name THREE glands associated with the alimentary canal of humans.", marks:3, type:"short"},
+      {label:"6(b)(ii)", q:"List the substance secreted by EACH of the glands named in (b)(i).", marks:3, type:"short"},
+      {label:"6(c)(i)", q:"State ONE use of EACH of the following gases: (α) hydrogen; (β) ammonia.", marks:2, type:"short"},
+      {label:"6(c)(ii)", q:"Write a balanced chemical equation for the reaction involving ammonium chloride and calcium hydroxide.", marks:3, type:"calc"},
+      {label:"6(d)", q:"Name the MAIN nutrient responsible for EACH of the following processes in crop plants: (i) root and tuber development; (ii) formation of chlorophyll; (iii) development of strong stem; (iv) growth; (v) fruit development.", marks:5, type:"short"},
+    ]
+  },
+];
+
+// ── SVG DIAGRAMS ──────────────────────────────────────────
+const FIG1_SVG = `
+<div style="background:#f9f5e9;border:2px solid #c8b87a;border-radius:10px;padding:16px;margin:12px 0;text-align:center">
+  <div style="font-weight:800;color:#1B5E20;margin-bottom:8px">Fig. 1 — Two Methods of Vegetative Propagation</div>
+  <svg viewBox="0 0 620 200" width="100%" style="max-width:620px" font-family="Arial,sans-serif" font-size="11">
+    <!-- METHOD A: STEM CUTTING -->
+    <text x="80" y="18" font-weight="bold" font-size="13" fill="#1B5E20" text-anchor="middle">A — Stem Cutting</text>
+    <!-- A1: original stem with leaf bud -->
+    <rect x="22" y="30" width="28" height="90" rx="5" fill="#8B5E3C" stroke="#5a3a1a" stroke-width="1.5"/>
+    <ellipse cx="14" cy="55" rx="10" ry="6" fill="#4CAF50" stroke="#2e7d32" stroke-width="1"/>
+    <ellipse cx="14" cy="45" rx="7" ry="4" fill="#66BB6A"/>
+    <line x1="14" y1="55" x2="22" y2="60" stroke="#4CAF50" stroke-width="1"/>
+    <!-- Roman I label -->
+    <text x="14" y="44" font-size="9" fill="#B71C1C" font-weight="bold">I</text>
+    <text x="36" y="128" text-anchor="middle" font-size="10" fill="#555">A₁</text>
+    <!-- A2: cutting being made -->
+    <rect x="72" y="30" width="28" height="90" rx="5" fill="#8B5E3C" stroke="#5a3a1a" stroke-width="1.5"/>
+    <ellipse cx="64" cy="55" rx="10" ry="6" fill="#4CAF50" stroke="#2e7d32" stroke-width="1"/>
+    <line x1="64" y1="55" x2="72" y2="60" stroke="#4CAF50" stroke-width="1"/>
+    <!-- knife -->
+    <line x1="60" y1="95" x2="105" y2="95" stroke="#888" stroke-width="2"/>
+    <polygon points="105,92 115,95 105,98" fill="#aaa"/>
+    <!-- label II -->
+    <text x="64" y="44" font-size="9" fill="#B71C1C" font-weight="bold">II</text>
+    <text x="86" y="128" text-anchor="middle" font-size="10" fill="#555">A₂</text>
+    <!-- A3: cut stem with wrapping -->
+    <rect x="122" y="30" width="28" height="90" rx="5" fill="#8B5E3C" stroke="#5a3a1a" stroke-width="1.5"/>
+    <ellipse cx="114" cy="55" rx="10" ry="6" fill="#4CAF50" stroke="#2e7d32" stroke-width="1"/>
+    <line x1="114" y1="55" x2="122" y2="60" stroke="#4CAF50" stroke-width="1"/>
+    <!-- wrapping material -->
+    <rect x="117" y="70" width="18" height="20" rx="2" fill="#D4A017" opacity="0.7"/>
+    <line x1="117" y1="74" x2="135" y2="74" stroke="#a07010" stroke-width="1"/>
+    <line x1="117" y1="78" x2="135" y2="78" stroke="#a07010" stroke-width="1"/>
+    <line x1="117" y1="82" x2="135" y2="82" stroke="#a07010" stroke-width="1"/>
+    <!-- label III -->
+    <text x="114" y="44" font-size="9" fill="#B71C1C" font-weight="bold">III</text>
+    <text x="136" y="128" text-anchor="middle" font-size="10" fill="#555">A₃</text>
+    <!-- A3 label for wrapping -->
+    <text x="126" y="148" text-anchor="middle" font-size="8" fill="#888">(moist medium)</text>
+    <!-- METHOD A label -->
+    <text x="86" y="168" text-anchor="middle" font-size="10" fill="#1B5E20" font-weight="bold">Method A: Layering/Cutting</text>
+
+    <!-- DIVIDER -->
+    <line x1="185" y1="20" x2="185" y2="175" stroke="#c8b87a" stroke-width="2" stroke-dasharray="5,3"/>
+
+    <!-- METHOD B: BUDDING/GRAFTING -->
+    <text x="400" y="18" font-weight="bold" font-size="13" fill="#1B5E20" text-anchor="middle">B — Budding (Grafting)</text>
+    <!-- B1: stock stem with T-cut -->
+    <rect x="330" y="30" width="30" height="120" rx="5" fill="#6D4C41" stroke="#4e342e" stroke-width="1.5"/>
+    <!-- T-cut on stock -->
+    <line x1="330" y1="65" x2="360" y2="65" stroke="#222" stroke-width="2"/>
+    <line x1="345" y1="65" x2="345" y2="90" stroke="#222" stroke-width="2"/>
+    <!-- label IV -->
+    <text x="366" y="70" font-size="9" fill="#B71C1C" font-weight="bold">IV</text>
+    <line x1="362" y1="68" x2="358" y2="68" stroke="#B71C1C" stroke-width="1"/>
+    <text x="345" y="158" text-anchor="middle" font-size="10" fill="#555">B₁</text>
+    <text x="345" y="170" text-anchor="middle" font-size="9" fill="#888">(Stock — T-cut)</text>
+
+    <!-- B2: scion bud inserted and wrapped -->
+    <rect x="430" y="30" width="30" height="120" rx="5" fill="#6D4C41" stroke="#4e342e" stroke-width="1.5"/>
+    <!-- bud shield inserted -->
+    <ellipse cx="445" cy="72" rx="9" ry="14" fill="#8BC34A" stroke="#558B2F" stroke-width="1.5"/>
+    <text x="445" y="75" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">Bud</text>
+    <!-- raffia wrapping -->
+    <rect x="430" y="58" width="30" height="30" rx="2" fill="none" stroke="#D4A017" stroke-width="2" stroke-dasharray="4,2"/>
+    <!-- label V -->
+    <text x="466" y="75" font-size="9" fill="#B71C1C" font-weight="bold">V</text>
+    <line x1="462" y1="73" x2="460" y2="73" stroke="#B71C1C" stroke-width="1"/>
+    <text x="445" y="158" text-anchor="middle" font-size="10" fill="#555">B₂</text>
+    <text x="445" y="170" text-anchor="middle" font-size="9" fill="#888">(Scion inserted &amp; wrapped)</text>
+    <text x="400" y="190" text-anchor="middle" font-size="10" fill="#1B5E20" font-weight="bold">Method B: Budding</text>
+  </svg>
+</div>`;
+
+const FIG2_SVG = `
+<div style="background:#f9f5e9;border:2px solid #c8b87a;border-radius:10px;padding:16px;margin:12px 0;text-align:center">
+  <div style="font-weight:800;color:#1B5E20;margin-bottom:8px">Fig. 2 — Field Crop (C) and Crop Pest (D)</div>
+  <svg viewBox="0 0 500 200" width="100%" style="max-width:500px" font-family="Arial,sans-serif" font-size="11">
+    <!-- MAIZE PLANT C -->
+    <!-- stem -->
+    <rect x="80" y="60" width="12" height="110" rx="3" fill="#8BC34A" stroke="#558B2F" stroke-width="1.5"/>
+    <!-- leaves -->
+    <ellipse cx="62" cy="90" rx="28" ry="9" fill="#66BB6A" stroke="#388E3C" stroke-width="1" transform="rotate(-30,62,90)"/>
+    <ellipse cx="104" cy="105" rx="28" ry="9" fill="#66BB6A" stroke="#388E3C" stroke-width="1" transform="rotate(30,104,105)"/>
+    <ellipse cx="58" cy="125" rx="26" ry="8" fill="#66BB6A" stroke="#388E3C" stroke-width="1" transform="rotate(-20,58,125)"/>
+    <ellipse cx="108" cy="135" rx="26" ry="8" fill="#66BB6A" stroke="#388E3C" stroke-width="1" transform="rotate(20,108,135)"/>
+    <!-- tassel (inflorescence at top) -->
+    <line x1="86" y1="60" x2="86" y2="30" stroke="#8BC34A" stroke-width="2"/>
+    <line x1="86" y1="35" x2="76" y2="18" stroke="#8BC34A" stroke-width="1.5"/>
+    <line x1="86" y1="38" x2="96" y2="20" stroke="#8BC34A" stroke-width="1.5"/>
+    <line x1="86" y1="32" x2="80" y2="14" stroke="#8BC34A" stroke-width="1.2"/>
+    <!-- cob / ear -->
+    <ellipse cx="100" cy="110" rx="10" ry="20" fill="#F9A825" stroke="#F57F17" stroke-width="1.5"/>
+    <!-- cob husk -->
+    <ellipse cx="100" cy="110" rx="13" ry="22" fill="none" stroke="#8BC34A" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <!-- soil line -->
+    <line x1="30" y1="170" x2="160" y2="170" stroke="#795548" stroke-width="3"/>
+    <!-- roots -->
+    <line x1="86" y1="170" x2="70" y2="190" stroke="#795548" stroke-width="1.5"/>
+    <line x1="86" y1="170" x2="86" y2="192" stroke="#795548" stroke-width="1.5"/>
+    <line x1="86" y1="170" x2="100" y2="190" stroke="#795548" stroke-width="1.5"/>
+    <!-- label C -->
+    <text x="40" y="100" font-size="18" font-weight="bold" fill="#1B5E20">C</text>
+    <text x="86" y="196" text-anchor="middle" font-size="10" fill="#555">(Maize / Corn)</text>
+
+    <!-- DIVIDER -->
+    <line x1="220" y1="10" x2="220" y2="195" stroke="#c8b87a" stroke-width="2" stroke-dasharray="5,3"/>
+
+    <!-- RAT PEST D -->
+    <!-- body -->
+    <ellipse cx="350" cy="130" rx="55" ry="35" fill="#9E9E9E" stroke="#616161" stroke-width="1.5"/>
+    <!-- head -->
+    <ellipse cx="300" cy="118" rx="28" ry="22" fill="#9E9E9E" stroke="#616161" stroke-width="1.5"/>
+    <!-- ear -->
+    <ellipse cx="292" cy="100" rx="10" ry="13" fill="#BDBDBD" stroke="#616161" stroke-width="1"/>
+    <ellipse cx="292" cy="100" rx="6" ry="9" fill="#FFCDD2"/>
+    <!-- eye -->
+    <circle cx="286" cy="113" r="4" fill="#212121"/>
+    <circle cx="287" cy="112" r="1.5" fill="#fff"/>
+    <!-- nose -->
+    <ellipse cx="275" cy="120" rx="5" ry="3" fill="#E91E63"/>
+    <!-- whiskers -->
+    <line x1="275" y1="118" x2="255" y2="112" stroke="#616161" stroke-width="1"/>
+    <line x1="275" y1="120" x2="252" y2="120" stroke="#616161" stroke-width="1"/>
+    <line x1="275" y1="122" x2="255" y2="128" stroke="#616161" stroke-width="1"/>
+    <!-- legs -->
+    <ellipse cx="320" cy="160" rx="10" ry="6" fill="#757575" stroke="#616161" stroke-width="1"/>
+    <ellipse cx="345" cy="163" rx="10" ry="6" fill="#757575" stroke="#616161" stroke-width="1"/>
+    <ellipse cx="370" cy="163" rx="10" ry="6" fill="#757575" stroke="#616161" stroke-width="1"/>
+    <ellipse cx="395" cy="158" rx="10" ry="6" fill="#757575" stroke="#616161" stroke-width="1"/>
+    <!-- tail -->
+    <path d="M400 132 Q430 125 440 140 Q450 155 435 165" stroke="#757575" stroke-width="3" fill="none"/>
+    <!-- label D -->
+    <text x="420" y="100" font-size="18" font-weight="bold" fill="#B71C1C">D</text>
+    <text x="350" y="196" text-anchor="middle" font-size="10" fill="#555">(Rat — Rodent Pest)</text>
+  </svg>
+</div>`;
+
+const FIG3_SVG = `
+<div style="background:#f9f5e9;border:2px solid #c8b87a;border-radius:10px;padding:16px;margin:12px 0;text-align:center">
+  <div style="font-weight:800;color:#1B5E20;margin-bottom:8px">Fig. 3 — Laboratory Setup for Gas Production (Acid + Calcium Carbonate)</div>
+  <svg viewBox="0 0 580 260" width="100%" style="max-width:580px" font-family="Arial,sans-serif" font-size="11">
+    <!-- FLASK I (left — acid + CaCO3) -->
+    <!-- flask body -->
+    <path d="M60,180 Q40,220 80,240 Q110,255 140,240 Q180,220 160,180 Z" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+    <!-- flask neck -->
+    <rect x="95" y="100" width="30" height="80" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+    <!-- bubbles (reaction) -->
+    <circle cx="100" cy="220" r="5" fill="none" stroke="#64B5F6" stroke-width="1.5"/>
+    <circle cx="115" cy="210" r="4" fill="none" stroke="#64B5F6" stroke-width="1.5"/>
+    <circle cx="125" cy="225" r="3" fill="none" stroke="#64B5F6" stroke-width="1.5"/>
+    <!-- label I -->
+    <text x="60" y="245" font-size="10" fill="#B71C1C" font-weight="bold">I</text>
+    <text x="110" y="258" text-anchor="middle" font-size="9" fill="#555">Acid + CaCO₃</text>
+    <!-- heat source -->
+    <rect x="75" y="245" width="80" height="10" rx="2" fill="#FF8F00" stroke="#E65100" stroke-width="1"/>
+    <text x="115" y="254" text-anchor="middle" font-size="8" fill="#fff">Heat</text>
+
+    <!-- THISTLE FUNNEL (label II) on left flask -->
+    <rect x="103" y="55" width="16" height="50" fill="#B3E5FC" stroke="#0288D1" stroke-width="1.5"/>
+    <ellipse cx="111" cy="55" rx="18" ry="10" fill="#B3E5FC" stroke="#0288D1" stroke-width="1.5"/>
+    <text x="72" y="62" font-size="10" fill="#B71C1C" font-weight="bold">II</text>
+    <line x1="80" y1="60" x2="103" y2="60" stroke="#B71C1C" stroke-width="1" stroke-dasharray="3,2"/>
+
+    <!-- DELIVERY TUBE from flask I to wash bottle -->
+    <path d="M125,100 L125,80 L240,80 L240,120" stroke="#555" stroke-width="2" fill="none"/>
+
+    <!-- WASH BOTTLE III (conc H2SO4) -->
+    <rect x="215" y="120" width="50" height="80" rx="8" fill="#FFF9C4" stroke="#F9A825" stroke-width="2"/>
+    <text x="240" y="175" text-anchor="middle" font-size="8" fill="#E65100" font-weight="bold">Conc.</text>
+    <text x="240" y="185" text-anchor="middle" font-size="8" fill="#E65100">H₂SO₄</text>
+    <!-- inlet/outlet tubes in wash bottle -->
+    <line x1="230" y1="120" x2="230" y2="160" stroke="#0288D1" stroke-width="2"/>
+    <line x1="250" y1="120" x2="250" y2="145" stroke="#0288D1" stroke-width="2"/>
+    <text x="195" y="118" font-size="10" fill="#B71C1C" font-weight="bold">III</text>
+    <line x1="203" y1="116" x2="215" y2="125" stroke="#B71C1C" stroke-width="1" stroke-dasharray="3,2"/>
+
+    <!-- DELIVERY TUBE from wash bottle to collection -->
+    <path d="M265,140 L340,140 L340,120" stroke="#555" stroke-width="2" fill="none"/>
+
+    <!-- COLLECTION VESSEL IV (gas jar over water trough) -->
+    <!-- trough of water -->
+    <rect x="310" y="200" width="140" height="40" rx="5" fill="#B3E5FC" stroke="#0288D1" stroke-width="2"/>
+    <text x="380" y="226" text-anchor="middle" font-size="9" fill="#0288D1">Water Trough</text>
+    <!-- inverted gas jar -->
+    <rect x="335" y="120" width="60" height="80" rx="5" fill="rgba(200,230,255,0.5)" stroke="#1565C0" stroke-width="2"/>
+    <text x="365" y="165" text-anchor="middle" font-size="9" fill="#1565C0">Gas</text>
+    <text x="365" y="178" text-anchor="middle" font-size="9" fill="#1565C0">collects</text>
+    <!-- label IV -->
+    <text x="402" y="145" font-size="10" fill="#B71C1C" font-weight="bold">IV</text>
+    <line x1="400" y1="143" x2="395" y2="148" stroke="#B71C1C" stroke-width="1" stroke-dasharray="3,2"/>
+
+    <!-- DELIVERY TUBE label V -->
+    <text x="300" y="135" font-size="10" fill="#B71C1C" font-weight="bold">V</text>
+    <text x="300" y="147" font-size="8" fill="#555">(delivery</text>
+    <text x="300" y="157" font-size="8" fill="#555">tube)</text>
+
+    <!-- LABEL III for funnel (thistle) -->
+    <!-- Legend -->
+    <text x="10" y="15" font-size="10" font-weight="bold" fill="#1B5E20">Labels: I=Flask/Round-bottom flask, II=Thistle funnel, III=Wash bottle (drying agent), IV=Collection jar, V=Delivery tube</text>
+  </svg>
+</div>`;
+
+const FIG4_SVG = `
+<div style="background:#f9f5e9;border:2px solid #c8b87a;border-radius:10px;padding:16px;margin:12px 0;text-align:center">
+  <div style="font-weight:800;color:#1B5E20;margin-bottom:8px">Fig. 4 — Experiment: Power (P) vs Current (I) in Electrical Appliance M</div>
+  <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start">
+    <!-- Ammeter dial -->
+    <div>
+      <div style="font-weight:700;font-size:.85rem;color:#1B5E20;margin-bottom:6px">Fig. 4(a) — Ammeter Readings</div>
+      <svg viewBox="0 0 240 200" width="240" font-family="Arial" font-size="11">
+        <!-- ammeter face -->
+        <circle cx="120" cy="110" r="90" fill="#fff" stroke="#333" stroke-width="3"/>
+        <circle cx="120" cy="110" r="85" fill="#FAFAFA" stroke="#999" stroke-width="1"/>
+        <!-- scale markings 0 to 20A -->
+        <!-- 0 at left (180°), 20 at right (0°), midpoint 10 at top -->
+        <!-- tick marks every 1A, 180° to 0° (left to right over top) -->
+        <g stroke="#333" stroke-width="1">
+          <!-- major: 0,5,10,15,20 -->
+          <!-- 0A = 180° -->
+          <line x1="35" y1="110" x2="45" y2="110"/>
+          <text x="22" y="114" font-size="10" text-anchor="middle">0</text>
+          <!-- 5A = 135° -->
+          <line x1="56" y1="46" x2="63" y2="53"/>
+          <text x="48" y="42" font-size="10" text-anchor="middle">5</text>
+          <!-- 10A = 90° (top) -->
+          <line x1="120" y1="25" x2="120" y2="35"/>
+          <text x="120" y="20" font-size="10" text-anchor="middle">10</text>
+          <!-- 15A = 45° -->
+          <line x1="184" y1="46" x2="177" y2="53"/>
+          <text x="192" y="42" font-size="10" text-anchor="middle">15</text>
+          <!-- 20A = 0° (right) -->
+          <line x1="205" y1="110" x2="195" y2="110"/>
+          <text x="218" y="114" font-size="10" text-anchor="middle">20</text>
+        </g>
+        <!-- needle I1 ~6A (roughly 150° from 0 on left=180° baseline) -->
+        <!-- angle from +x axis: 180 - (6/20)*180 = 180-54=126° -->
+        <line x1="120" y1="110" x2="67" y2="57" stroke="#E53935" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="58" y="52" font-size="9" fill="#E53935" font-weight="bold">I₁</text>
+        <!-- I2 ~8A → 180-(8/20*180)=108° -->
+        <line x1="120" y1="110" x2="93" y2="38" stroke="#1565C0" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="88" y="33" font-size="9" fill="#1565C0" font-weight="bold">I₂</text>
+        <!-- I3 ~4A → 180-(4/20*180)=144° -->
+        <line x1="120" y1="110" x2="48" y2="77" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="40" y="73" font-size="9" fill="#2E7D32" font-weight="bold">I₃</text>
+        <!-- I4 ~12A → 180-(12/20*180)=72° -->
+        <line x1="120" y1="110" x2="148" y2="38" stroke="#F57F17" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="152" y="33" font-size="9" fill="#F57F17" font-weight="bold">I₄</text>
+        <!-- I5 ~14A → 180-(14/20*180)=54° -->
+        <line x1="120" y1="110" x2="167" y2="55" stroke="#6A1B9A" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="172" y="52" font-size="9" fill="#6A1B9A" font-weight="bold">I₅</text>
+        <!-- centre dot -->
+        <circle cx="120" cy="110" r="5" fill="#333"/>
+        <!-- scale label -->
+        <text x="120" y="165" text-anchor="middle" font-size="10" fill="#555">Scale: 0 – 20 A</text>
+        <text x="120" y="178" text-anchor="middle" font-size="9" fill="#555">(Read each needle carefully)</text>
+      </svg>
+      <div style="font-size:.78rem;color:#666;margin-top:6px">
+        I₁ ≈ 6A &nbsp;|&nbsp; I₂ ≈ 8A &nbsp;|&nbsp; I₃ ≈ 4A &nbsp;|&nbsp; I₄ ≈ 12A &nbsp;|&nbsp; I₅ ≈ 14A
+      </div>
+    </div>
+    <!-- Power scale -->
+    <div>
+      <div style="font-weight:700;font-size:.85rem;color:#1B5E20;margin-bottom:6px">Fig. 4(b) — Power Scale (1 cm ≡ 100 W)</div>
+      <svg viewBox="0 0 340 120" width="320" font-family="Arial" font-size="11">
+        <!-- horizontal scale line -->
+        <line x1="20" y1="60" x2="320" y2="60" stroke="#333" stroke-width="2"/>
+        <!-- left arrow -->
+        <polygon points="20,57 10,60 20,63" fill="#333"/>
+        <!-- right arrow -->
+        <polygon points="320,57 330,60 320,63" fill="#333"/>
+        <!-- P1 marker at ~0.5cm = 50W -->
+        <line x1="30" y1="50" x2="30" y2="70" stroke="#E53935" stroke-width="2"/>
+        <text x="30" y="45" text-anchor="middle" font-size="9" fill="#E53935" font-weight="bold">P₁</text>
+        <text x="30" y="82" text-anchor="middle" font-size="8" fill="#555">0.5 cm</text>
+        <!-- P2 at ~1cm = 100W -->
+        <line x1="60" y1="50" x2="60" y2="70" stroke="#1565C0" stroke-width="2"/>
+        <text x="60" y="45" text-anchor="middle" font-size="9" fill="#1565C0" font-weight="bold">P₂</text>
+        <text x="60" y="82" text-anchor="middle" font-size="8" fill="#555">1 cm</text>
+        <!-- P3 at ~2cm = 200W -->
+        <line x1="110" y1="50" x2="110" y2="70" stroke="#2E7D32" stroke-width="2"/>
+        <text x="110" y="45" text-anchor="middle" font-size="9" fill="#2E7D32" font-weight="bold">P₃</text>
+        <text x="110" y="82" text-anchor="middle" font-size="8" fill="#555">2 cm</text>
+        <!-- P4 at ~3cm = 300W -->
+        <line x1="160" y1="50" x2="160" y2="70" stroke="#F57F17" stroke-width="2"/>
+        <text x="160" y="45" text-anchor="middle" font-size="9" fill="#F57F17" font-weight="bold">P₄</text>
+        <text x="160" y="82" text-anchor="middle" font-size="8" fill="#555">3 cm</text>
+        <!-- P5 at ~4.5cm = 450W -->
+        <line x1="230" y1="50" x2="230" y2="70" stroke="#6A1B9A" stroke-width="2"/>
+        <text x="230" y="45" text-anchor="middle" font-size="9" fill="#6A1B9A" font-weight="bold">P₅</text>
+        <text x="230" y="82" text-anchor="middle" font-size="8" fill="#555">4.5 cm</text>
+        <!-- scale indicator -->
+        <text x="175" y="105" text-anchor="middle" font-size="10" fill="#1B5E20" font-weight="bold">Scale: 1 cm ≡ 100 W</text>
+      </svg>
+      <div style="font-size:.78rem;color:#666;margin-top:6px">
+        P₁=50W &nbsp;|&nbsp; P₂=100W &nbsp;|&nbsp; P₃=200W &nbsp;|&nbsp; P₄=300W &nbsp;|&nbsp; P₅=450W
+      </div>
+    </div>
+  </div>
+  <!-- Circuit diagram -->
+  <div style="margin-top:14px">
+    <div style="font-weight:700;font-size:.85rem;color:#1B5E20;margin-bottom:6px">Circuit Diagram (Fig. 4 — main)</div>
+    <svg viewBox="0 0 400 160" width="100%" style="max-width:400px" font-family="Arial" font-size="11">
+      <!-- switch top left -->
+      <line x1="20" y1="20" x2="100" y2="20" stroke="#333" stroke-width="2"/>
+      <!-- switch symbol -->
+      <circle cx="110" cy="20" r="4" fill="#333"/>
+      <line x1="114" y1="20" x2="126" y2="12" stroke="#333" stroke-width="2"/>
+      <circle cx="130" cy="20" r="4" fill="#333"/>
+      <line x1="134" y1="20" x2="380" y2="20" stroke="#333" stroke-width="2"/>
+      <!-- right side down -->
+      <line x1="380" y1="20" x2="380" y2="140" stroke="#333" stroke-width="2"/>
+      <!-- ammeter A (right) -->
+      <circle cx="380" cy="100" r="18" fill="#fff" stroke="#333" stroke-width="2"/>
+      <text x="380" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">A</text>
+      <!-- bottom line -->
+      <line x1="20" y1="140" x2="380" y2="140" stroke="#333" stroke-width="2"/>
+      <!-- left side up -->
+      <line x1="20" y1="20" x2="20" y2="140" stroke="#333" stroke-width="2"/>
+      <!-- Wattmeter W and Appliance M (left side) -->
+      <rect x="30" y="75" width="40" height="40" fill="#FFF9C4" stroke="#F9A825" stroke-width="2" rx="5"/>
+      <text x="50" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#E65100">W</text>
+      <rect x="80" y="75" width="40" height="40" fill="#E3F2FD" stroke="#1565C0" stroke-width="2" rx="5"/>
+      <text x="100" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1565C0">M</text>
+      <!-- connect W and M to circuit -->
+      <line x1="20" y1="95" x2="30" y2="95" stroke="#333" stroke-width="2"/>
+      <line x1="120" y1="95" x2="362" y2="95" stroke="#333" stroke-width="2"/>
+      <!-- labels -->
+      <text x="50" y="125" text-anchor="middle" font-size="9" fill="#555">Wattmeter</text>
+      <text x="100" y="125" text-anchor="middle" font-size="9" fill="#555">Appliance M</text>
+      <text x="380" y="128" text-anchor="middle" font-size="9" fill="#555">Ammeter</text>
+      <text x="75" y="15" text-anchor="middle" font-size="10" fill="#555">Switch (variable)</text>
+    </svg>
+  </div>
+</div>`;
+
+const PRACTICAL_QUESTIONS = [
+  {
+    num:"P1",
+    title:"Vegetative Propagation Methods",
+    diagram: FIG1_SVG,
+    parts:[
+      {label:"P1(a)", q:"Name EACH of the methods of propagation illustrated in A and B.", marks:2, type:"short"},
+      {label:"P1(b)", q:"Name each of the parts labelled I, II, III, IV and V in the figure above.", marks:5, type:"short"},
+      {label:"P1(c)", q:"State ONE observable feature each for the stages A₁, A₂, A₃, B₁ and B₂.", marks:5, type:"short"},
+      {label:"P1(d)", q:"State TWO precautions to be taken in the method labelled A.", marks:2, type:"short"},
+      {label:"P1(e)", q:"Give ONE local example each of plants that could be propagated by the method illustrated in: (i) A; (ii) B.", marks:2, type:"short"},
+    ]
+  },
+  {
+    num:"P2",
+    title:"Field Crop and Crop Pest",
+    diagram: FIG2_SVG,
+    parts:[
+      {label:"P2(a)", q:"Name the group of crops to which the crop labelled C belongs.", marks:1, type:"short"},
+      {label:"P2(b)", q:"Give ONE characteristic feature of the crop labelled C.", marks:1, type:"short"},
+      {label:"P2(c)", q:"Describe briefly how crop C could be propagated.", marks:3, type:"short"},
+      {label:"P2(d)", q:"State THREE cultural practices that could promote the healthy growth of the crop.", marks:3, type:"short"},
+      {label:"P2(e)(i)", q:"State ONE kind of damage caused by pest D to crop C.", marks:1, type:"short"},
+      {label:"P2(e)(ii)", q:"Name the group of pests to which pest D belongs.", marks:1, type:"short"},
+      {label:"P2(e)(iii)", q:"Name TWO other organisms that belong to the group named in (e)(ii).", marks:2, type:"short"},
+      {label:"P2(f)", q:"State TWO ways in which pest D could be controlled on a farm of crop C.", marks:2, type:"short"},
+    ]
+  },
+  {
+    num:"P3",
+    title:"Gas Production Laboratory Setup",
+    diagram: FIG3_SVG,
+    parts:[
+      {label:"P3(a)", q:"Name each of the parts labelled I, II, III, IV and V in the setup above.", marks:5, type:"short"},
+      {label:"P3(b)(i)", q:"State the function of IV.", marks:1, type:"short"},
+      {label:"P3(b)(ii)", q:"State the function of Conc. H₂SO₄ in the setup.", marks:1, type:"short"},
+      {label:"P3(c)", q:"Name TWO suitable acids that could be used in this experiment.", marks:2, type:"short"},
+      {label:"P3(d)", q:"Name the gas produced from the experiment.", marks:1, type:"short"},
+      {label:"P3(e)", q:"State ONE physical property of the gas produced.", marks:1, type:"short"},
+      {label:"P3(f)(i)", q:"State the mode of collection of the gas.", marks:1, type:"short"},
+      {label:"P3(f)(ii)", q:"Give ONE reason for the mode of collection stated in (f)(i).", marks:1, type:"short"},
+      {label:"P3(g)", q:"Describe briefly the test for the gas produced.", marks:2, type:"short"},
+    ]
+  },
+  {
+    num:"P4",
+    title:"Electrical Power vs. Current Experiment",
+    diagram: FIG4_SVG,
+    parts:[
+      {label:"P4(a)", q:"Using Fig. 4(a) above, read and record the values of current I = I₁, I₂, I₃, I₄ and I₅.", marks:5, type:"medium"},
+      {label:"P4(b)", q:"Using Fig. 4(b) above, read and record the raw values of P = P₁, P₂, P₃, P₄ and P₅ in cm.", marks:5, type:"medium"},
+      {label:"P4(c)", q:"Convert the raw values of power P (cm) into actual values of power P (W) using scale: 1 cm ≡ 100 W.", marks:5, type:"medium"},
+      {label:"P4(d)", q:"Copy and complete the table below:\n| Values of Current /A | I₁= | I₂= | I₃= | I₄= | I₅= |\n| Raw values of Power /cm | P₁= | P₂= | P₃= | P₄= | P₅= |\n| Actual values of Power /W | P₁= | P₂= | P₃= | P₄= | P₅= |", marks:7, type:"medium"},
+      {label:"P4(e)", q:"Plot a graph of actual values of power P (vertical axis) vs. current I (horizontal axis). Describe the shape of your graph.", marks:5, type:"medium"},
+      {label:"P4(f)", q:"Determine the slope of the graph and show your working.", marks:2, type:"calc"},
+      {label:"P4(g)", q:"State the significance of the slope (what physical quantity does it represent?).", marks:1, type:"short"},
+    ]
+  }
+];
+
+const GRADE_QUOTES = {
+  A:{
+    akan:"Obra ne obi bi, obiara bia ne dee n'ani gye ho. (Akan: Life belongs to someone, let everyone pursue what brings them joy.) You have achieved excellence — keep soaring!",
+    ewe:"Dɔwɔwɔ nyuitɔ la ƒo ame agbagba! (Ewe: Hard work brings a person great honour!) Outstanding performance!",
+    english:"Excellence is not a gift but a skill that takes practice. You have mastered the art — now lead others.",
+    label:"EXCELLENT — Grade A"
+  },
+  B:{
+    akan:"Obi nkyere akroma ho na onkora ne ba. (Akan: It's not one who points the hawk but who raises their own chick.) Great effort — aim higher next time!",
+    ewe:"Dɔwɔwɔ si wòwɔe gbɔ nu la ƒo wo lãm! (Ewe: The work you do diligently will reward you!) Very good performance.",
+    english:"You are on the right path. Refine your weak areas and distinction will be yours.",
+    label:"VERY GOOD — Grade B"
+  },
+  C:{
+    akan:"Obi nkoa na obi nhyia a anka yebetumi anyaa adwuma pa bi. (Akan: If we do not meet we cannot do good work together.) Seek help, study in groups, and do better!",
+    ewe:"Ame si tsɔ ŋutinya kple aɖaŋuŋu ɖe dɔ ŋu la ɖeka me aɖo ŋgɔ. (Ewe: One who approaches work with determination and calmness will succeed.)",
+    english:"Credit is a foundation, not a ceiling. Review your notes, practice past questions, and push for merit.",
+    label:"CREDIT — Grade C"
+  },
+  D:{
+    akan:"Wobu asubɔnten a, na wotwa a wuse 'ɛho bɛkɔ'. (Akan: When you stand at a crossroads, choose the path forward.) You can do better — don't give up!",
+    ewe:"Nɔ ŋutifafa, wòmegblẽ o. Dɔ wu gake zi megbe na ŋutsu o. (Ewe: Be calm, do not despair. Work hard but do not lag behind.)",
+    english:"This is your turning point. Identify your weak subjects, revise systematically, and seek your teacher's guidance.",
+    label:"PASS — Grade D"
+  },
+  F:{
+    akan:"Ɔpɛpɛ yɛ adeɛ a, na ɔhyɛ ase bio. (Akan: If one desires something, one starts again.) A setback is a setup for a comeback — keep going!",
+    ewe:"Nɔ ŋutifafa, tsɔ dɔwɔwɔ ma ŋusɔsɔ ɖe do ŋu. Ame si le dɔ ŋu na ɖeka aɖo ŋgɔ. (Ewe: Be calm, apply yourself diligently. The one who works persistently will succeed.)",
+    english:"Failure is feedback. Review every topic, form study groups, see your teacher daily, and attempt this with full preparation.",
+    label:"FAIL — Grade F"
+  }
+};
+
+// ============================================================
+//  STATE
+// ============================================================
+let currentQ = 0;
+let mcqAnswers = {};
+let essayAnswers = {};
+let practicalAnswers = {};
+let timerInterval = null;
+let timeLeft = 3600; // 60 minutes
+let examStartTime = null;
+let student = {};
+let violations = 0;
+let midPopupShown = false;
+let examPhase = 'mcq'; // mcq | essay | practical
+let selectedEssays = [];
+
+// Calculator state
+let calcExpr = "";
+let calcMemory = 0;
+
+// ============================================================
+//  SECURITY
+// ============================================================
+const EXAM_PW = "WASSCE2024";
+
+function checkPW(){
+  const v = document.getElementById('pw-input').value.trim();
+  if(v === EXAM_PW){
+    document.getElementById('pw-screen').classList.remove('active');
+    document.getElementById('pw-screen').style.display='none';
+    showScreen('reg-screen');
+  } else {
+    showToast("❌ Incorrect password. Please try again.");
+    document.getElementById('pw-input').value='';
+  }
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{s.style.display='none';s.classList.remove('active')});
+  const el = document.getElementById(id);
+  el.style.display='block';
+  el.classList.add('active');
+}
+
+function securityViolation(msg){
+  violations++;
+  document.getElementById('viol-bar').style.display='block';
+  document.getElementById('viol-count').textContent = violations;
+  showToast("⚠️ " + msg + " — Violation " + violations + "/3");
+  playAlarm();
+  if(violations >= 3){ submitExam(); }
+}
+
+function showToast(msg){
+  const t = document.getElementById('sec-toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(()=>{ t.style.display='none'; }, 4000);
+}
+
+// Security events
+document.addEventListener('contextmenu', e=>{ if(examPhase!=='done'){ e.preventDefault(); securityViolation("Right-click blocked"); } });
+document.addEventListener('keydown', e=>{
+  if(examPhase==='done') return;
+  // Block copy/paste/print
+  if((e.ctrlKey||e.metaKey) && ['c','v','a','s','p','u'].includes(e.key.toLowerCase())){
+    e.preventDefault(); securityViolation("Copy/Paste/Print blocked");
+  }
+  // Block F12, PrintScreen
+  if(e.key==='F12'||e.key==='PrintScreen'){ e.preventDefault(); securityViolation("Screenshot/DevTools blocked"); }
+});
+document.addEventListener('copy', e=>{ if(examPhase!=='done'){ e.preventDefault(); securityViolation("Copy blocked"); } });
+document.addEventListener('paste', e=>{ if(examPhase!=='done'){ e.preventDefault(); securityViolation("Paste blocked"); } });
+
+// Tab switching / visibility
+document.addEventListener('visibilitychange', ()=>{
+  if(examPhase!=='done' && examPhase!=='waiting' && document.hidden){
+    securityViolation("Tab switch detected");
+  }
+});
+window.addEventListener('blur', ()=>{
+  if(examPhase!=='done' && examPhase!=='waiting'){
+    securityViolation("Window left");
+  }
+});
+
+// Force fullscreen request on exam start
+function requestFullscreen(){
+  const el = document.documentElement;
+  if(el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+  else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+}
+
+// Disable text selection during exam
+document.addEventListener('selectstart', e=>{
+  if(examPhase==='mcq') e.preventDefault();
+});
+
+// ============================================================
+//  ALARM SOUND (Web Audio)
+// ============================================================
+function playAlarm(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<3;i++){
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.4, ctx.currentTime + i*0.3);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i*0.3 + 0.25);
+      osc.start(ctx.currentTime + i*0.3);
+      osc.stop(ctx.currentTime + i*0.3 + 0.25);
+    }
+  }catch(e){}
+}
+
+// ============================================================
+//  REGISTRATION & START
+// ============================================================
+function startExam(){
+  const name = document.getElementById('reg-name').value.trim();
+  const idx  = document.getElementById('reg-index').value.trim();
+  const prog = document.getElementById('reg-programme').value;
+  const school = document.getElementById('reg-school').value.trim();
+  const cls  = document.getElementById('reg-class').value;
+  const date = document.getElementById('reg-date').value;
+  if(!name||!idx||!prog){
+    showToast("⚠️ Please fill in Full Name, Index Number and Programme.");
+    return;
+  }
+  student = {name, idx, prog, school, cls, date};
+  document.getElementById('student-label-header').textContent = `Candidate: ${name} | ${idx}`;
+  document.getElementById('main-header').style.display='block';
+  document.getElementById('tools-panel').style.display='flex';
+  requestFullscreen();
+  examPhase = 'mcq';
+  examStartTime = Date.now();
+  showScreen('exam-screen');
+  document.getElementById('paper1-section').style.display='block';
+  document.getElementById('paper2-section').style.display='none';
+  document.getElementById('paper3-section').style.display='none';
+  document.getElementById('submit-area').style.display='none';
+  buildQDots();
+  renderMCQ();
+  startTimer();
+  // Mid-exam popup at 30 min
+  setTimeout(showMidPopup, 30*60*1000);
+}
+
+// ============================================================
+//  TIMER
+// ============================================================
+function startTimer(){
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    const m = Math.floor(timeLeft/60);
+    const s = timeLeft%60;
+    document.getElementById('timer-display').textContent = `${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+    // Progress bar (based on answered)
+    const total = MCQ.length;
+    const answered = Object.keys(mcqAnswers).length;
+    document.getElementById('progress-bar').style.width = (answered/total*100)+'%';
+    document.getElementById('answered-count').textContent = answered;
+    // Warning colors
+    if(timeLeft<=300){ document.getElementById('timer-display').style.color='#FF5252'; }
+    else if(timeLeft<=600){ document.getElementById('timer-display').style.color='#FFD740'; }
+    if(timeLeft<=0){ clearInterval(timerInterval); submitExam(); }
+  }, 1000);
+}
+
+// ============================================================
+//  MCQ RENDERING
+// ============================================================
+function buildQDots(){
+  const wrap = document.getElementById('q-dots');
+  wrap.innerHTML = '';
+  MCQ.forEach((q,i)=>{
+    const d = document.createElement('div');
+    d.className = 'q-dot' + (i===0?' current':'');
+    d.id = 'dot-'+i;
+    d.textContent = i+1;
+    wrap.appendChild(d);
+  });
+}
+
+function renderMCQ(){
+  const q = MCQ[currentQ];
+  document.getElementById('answered-count').textContent = Object.keys(mcqAnswers).length;
+  document.getElementById('total-q-count').textContent = MCQ.length;
+  // Dots
+  document.querySelectorAll('.q-dot').forEach((d,i)=>{
+    d.classList.remove('current','answered');
+    if(i===currentQ) d.classList.add('current');
+    else if(mcqAnswers[i]!==undefined) d.classList.add('answered');
+  });
+  const area = document.getElementById('mcq-area');
+  const letters = ['A','B','C','D'];
+  area.innerHTML = `
+    <div class="q-counter">Question ${currentQ+1} of ${MCQ.length}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="options-list">
+      ${q.opts.map((opt,i)=>`
+        <button class="option-btn ${mcqAnswers[currentQ]===i?'selected':''}" onclick="selectOption(${i})">
+          <span class="option-letter">${letters[i]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+  const btn = document.getElementById('next-btn');
+  if(currentQ === MCQ.length-1){
+    btn.textContent = 'Finish Objectives →';
+  } else {
+    btn.textContent = 'Next Question →';
+  }
+}
+
+function selectOption(idx){
+  mcqAnswers[currentQ] = idx;
+  renderMCQ();
+}
+
+function nextMCQ(){
+  if(mcqAnswers[currentQ]===undefined){
+    showToast("Please select an answer before proceeding.");
+    return;
+  }
+  if(currentQ < MCQ.length-1){
+    currentQ++;
+    renderMCQ();
+  } else {
+    // Move to essay
+    examPhase = 'essay';
+    document.getElementById('paper1-section').style.display='none';
+    document.getElementById('paper2-section').style.display='block';
+    buildEssay();
+    showToast("✅ Objectives complete! Now answer Paper 2 — Essay.");
+  }
+}
+
+// ============================================================
+//  ESSAY RENDERING
+// ============================================================
+function buildEssay(){
+  const area = document.getElementById('essay-area');
+  let html = `<div style="padding:20px 24px">
+    <div class="instructions-box">
+      <h4>Paper 2 Instructions</h4>
+      <ul><li>Answer <strong>FOUR</strong> questions only from the six questions below.</li>
+      <li>All questions carry equal marks.</li>
+      <li>Credit will be given for clarity of expression and orderly presentation.</li></ul>
+    </div>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:16px">Select which 4 questions you want to answer, then write your responses below.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px">`;
+  for(let i=1;i<=6;i++){
+    html+=`<button id="eq-sel-${i}" class="btn btn-sm" style="background:#e0e0e0;color:#333" onclick="toggleEssayQ(${i})">Question ${i}</button>`;
+  }
+  html+='</div>';
+  ESSAY_QUESTIONS.forEach(eq=>{
+    html+=`<div id="eq-${eq.num}" style="display:none">
+      <div class="theory-q">
+        <div class="theory-q-num">Question ${eq.num}</div>
+      </div>
+      <div class="sub-parts">`;
+    eq.parts.forEach(p=>{
+      html+=`<div class="sub-part">
+        <label>${p.label} <span style="color:var(--muted);font-weight:400">[${p.marks} mark${p.marks>1?'s':''}]</span></label>
+        <div class="theory-q-text">${p.q}</div>
+        <textarea rows="${p.type==='medium'?5:3}" placeholder="Write your answer here..." 
+          onchange="essayAnswers['${p.label}']=this.value">${essayAnswers[p.label]||''}</textarea>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  html+=`</div>
+  <div style="padding:0 24px 20px;text-align:right">
+    <button class="btn btn-gold" onclick="finishEssay()">Continue to Paper 3 (Practical) →</button>
+  </div>`;
+  area.innerHTML = html;
+}
+
+function toggleEssayQ(n){
+  const div = document.getElementById(`eq-${n}`);
+  const btn = document.getElementById(`eq-sel-${n}`);
+  if(div.style.display==='none'){
+    // Check max 4
+    const open = selectedEssays.filter(x=>x);
+    if(selectedEssays.length>=4 && !selectedEssays.includes(n)){
+      showToast("You can only select 4 essay questions."); return;
+    }
+    div.style.display='block';
+    btn.style.background='#1B5E20';
+    btn.style.color='#fff';
+    if(!selectedEssays.includes(n)) selectedEssays.push(n);
+  } else {
+    div.style.display='none';
+    btn.style.background='#e0e0e0';
+    btn.style.color='#333';
+    selectedEssays = selectedEssays.filter(x=>x!==n);
+  }
+}
+
+function finishEssay(){
+  examPhase='practical';
+  document.getElementById('paper2-section').style.display='none';
+  document.getElementById('paper3-section').style.display='block';
+  buildPractical();
+  showToast("✅ Essay done! Now complete Paper 3 — Practical.");
+}
+
+// ============================================================
+//  PRACTICAL RENDERING
+// ============================================================
+function buildPractical(){
+  const area = document.getElementById('practical-area');
+  let html = `<div style="padding:20px 24px">
+    <div class="instructions-box">
+      <h4>Paper 3 — Test of Practical Work</h4>
+      <ul><li>Answer <strong>ALL</strong> questions.</li>
+      <li>Refer to the diagrams described in each question.</li>
+      <li>All rough work should be shown and then crossed out.</li></ul>
+    </div>`;
+  PRACTICAL_QUESTIONS.forEach(pq=>{
+    html+=`<div style="margin-bottom:28px">
+      <div class="theory-q">
+        <div class="theory-q-num">Question ${pq.num}</div>
+        <div class="theory-q-text">${pq.title}</div>
+      </div>
+      ${pq.diagram||''}
+      <div class="sub-parts">`;
+    pq.parts.forEach(p=>{
+      const qText = p.q.replace(/\n/g,'<br>');
+      html+=`<div class="sub-part">
+        <label>${p.label} <span style="color:var(--muted);font-weight:400">[${p.marks} mark${p.marks>1?'s':''}]</span></label>
+        <div class="theory-q-text">${qText}</div>
+        <textarea rows="${p.type==='medium'?6:3}" placeholder="Write your answer here..."
+          onchange="practicalAnswers['${p.label}']=this.value">${practicalAnswers[p.label]||''}</textarea>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  html+='</div>';
+  area.innerHTML = html;
+  document.getElementById('submit-area').style.display='block';
+}
+
+// ============================================================
+//  MID-EXAM POPUP
+// ============================================================
+function showMidPopup(){
+  if(examPhase!=='done') document.getElementById('mid-popup').classList.add('show');
+}
+function closeMidPopup(){
+  document.getElementById('mid-popup').classList.remove('show');
+}
+
+// ============================================================
+//  SUBMISSION & RESULTS
+// ============================================================
+function submitExam(){
+  if(examPhase==='done') return;
+  examPhase='done';
+  clearInterval(timerInterval);
+  const timeUsed = 3600-timeLeft;
+  const mins = Math.floor(timeUsed/60);
+  const secs = timeUsed%60;
+  const timeStr = `${mins}m ${secs}s`;
+
+  // Score MCQ
+  let correct=0; let wrong=0; let missed=0;
+  let wrongList=[];
+  MCQ.forEach((q,i)=>{
+    const ans = mcqAnswers[i];
+    if(ans===undefined){ missed++; wrongList.push(i+1); }
+    else if(ans===q.ans){ correct++; }
+    else { wrong++; wrongList.push(i+1); }
+  });
+  const total=MCQ.length;
+  const pct = Math.round((correct/total)*100);
+  let grade='F';
+  if(pct>=80) grade='A';
+  else if(pct>=70) grade='B';
+  else if(pct>=60) grade='C';
+  else if(pct>=50) grade='D';
+
+  // Save to memory (localStorage attempt tracking)
+  try{
+    localStorage.setItem('hangout_exam_done_'+student.idx, JSON.stringify({
+      submitted:true, score:correct, pct, grade, time:timeStr, wrongList
+    }));
+  }catch(e){}
+
+  // Show results
+  document.getElementById('main-header').style.display='none';
+  document.getElementById('tools-panel').style.display='none';
+  showScreen('result-screen');
+  document.getElementById('res-student-name').textContent = student.name;
+  document.getElementById('res-student-info').textContent = `Index: ${student.idx} | ${student.prog} | ${student.school||'—'}`;
+  document.getElementById('res-pct').textContent = pct+'%';
+  document.getElementById('res-obj-score').textContent = `${correct}/${total}`;
+  document.getElementById('res-time').textContent = timeStr;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong+missed;
+
+  const qd = GRADE_QUOTES[grade];
+  document.getElementById('res-grade-badge').innerHTML = `<span class="grade-badge grade-${grade}">${qd.label}</span>`;
+  document.getElementById('res-quote').innerHTML = `
+    <p>🌍 <em>${qd.akan}</em></p>
+    <p style="margin-top:8px">🇬🇭 <em>${qd.ewe}</em></p>
+    <p style="margin-top:8px">📘 ${qd.english}</p>
+    <div class="credit">— HangOut Publications</div>`;
+
+  // Marking scheme
+  let msHtml='';
+  MCQ.forEach((q,i)=>{
+    const stuAns = mcqAnswers[i];
+    const correct_ans = q.ans;
+    const isCorrect = stuAns===correct_ans;
+    const isMissed = stuAns===undefined;
+    msHtml+=`<div class="answer-item">
+      <div class="ans-icon ${isCorrect?'ans-correct':'ans-wrong'}">${isCorrect?'✓':'✗'}</div>
+      <div class="ans-detail">
+        <strong>Q${i+1}: ${q.q.substring(0,60)}...</strong>
+        <span>Correct: <b>${['A','B','C','D'][correct_ans]}. ${q.opts[correct_ans]}</b></span>
+        ${!isCorrect&&!isMissed?`<span> | Your answer: ${['A','B','C','D'][stuAns]}. ${q.opts[stuAns]}</span>`:''}
+        ${isMissed?'<span style="color:#F57F17"> | Not answered</span>':''}
+      </div>
+    </div>`;
+  });
+  document.getElementById('marking-scheme-content').innerHTML = msHtml;
+
+  // Build print section
+  buildPrintSection(correct, total, pct, grade, timeStr);
+
+  // Store result for sharing
+  window._examResult = {student, correct, total, pct, grade, timeStr, wrongList, mins, secs};
+}
+
+// ============================================================
+//  SHARING
+// ============================================================
+function shareWhatsApp(){
+  const r = window._examResult;
+  if(!r) return;
+  const wrong = r.wrongList.length>0 ? `Wrong/Missed Qs: ${r.wrongList.join(', ')}` : 'All correct!';
+  const msg = encodeURIComponent(
+    `*WASSCE 2024 — Integrated Science Result*\n` +
+    `*HangOut Publications | UPSA*\n\n` +
+    `👤 *Name:* ${r.student.name}\n` +
+    `🪪 *Index:* ${r.student.idx}\n` +
+    `🏫 *School:* ${r.student.school||'—'}\n` +
+    `📚 *Programme:* ${r.student.prog}\n` +
+    `⏱ *Time Used:* ${r.timeStr}\n` +
+    `📊 *Score:* ${r.correct}/${r.total} (${r.pct}%)\n` +
+    `🎓 *Grade:* ${r.grade}\n` +
+    `❌ *${wrong}*\n\n` +
+    `_Sent via HangOut Publications Exam System_`
+  );
+  window.open(`https://wa.me/233531548864?text=${msg}`, '_blank');
+}
+
+function shareGmail(){
+  const r = window._examResult;
+  if(!r) return;
+  const subject = encodeURIComponent(`WASSCE 2024 Integrated Science Result — ${r.student.name}`);
+  const body = encodeURIComponent(
+    `WASSCE 2024 — Integrated Science Result\nHangOut Publications | UPSA\n\n` +
+    `Name: ${r.student.name}\nIndex: ${r.student.idx}\nSchool: ${r.student.school||'—'}\n` +
+    `Programme: ${r.student.prog}\nTime Used: ${r.timeStr}\n` +
+    `Score: ${r.correct}/${r.total} (${r.pct}%)\nGrade: ${r.grade}\n` +
+    `Wrong/Missed Questions: ${r.wrongList.join(', ')||'None'}\n\n` +
+    `Sent via HangOut Publications Exam System`
+  );
+  window.location.href = `mailto:cudjoemensah5@gmail.com?subject=${subject}&body=${body}`;
+}
+
+function printResult(){
+  window.print();
+}
+
+// ============================================================
+//  PRINT SECTION
+// ============================================================
+function buildPrintSection(correct, total, pct, grade, timeStr){
+  const s = student;
+  let html = `
+  <div class="print-header">
+    <h1>HangOut Publications — WASSCE 2024 Integrated Science</h1>
+    <p style="font-size:.85rem">SC 517103 (Paper 1) · SC5172 (Paper 2) · SC5173 (Paper 3)</p>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.85rem">
+      <span><strong>Name:</strong> ${s.name}</span>
+      <span><strong>Index:</strong> ${s.idx}</span>
+      <span><strong>School:</strong> ${s.school||'—'}</span>
+      <span><strong>Programme:</strong> ${s.prog}</span>
+      <span><strong>Date:</strong> ${s.date||new Date().toLocaleDateString()}</span>
+      <span><strong>Time Used:</strong> ${timeStr}</span>
+    </div>
+    <div style="text-align:center;margin-top:12px;font-size:1.2rem;font-weight:bold">
+      Score: ${correct}/${total} (${pct}%) | Grade: ${grade}
+    </div>
+  </div>
+
+  <h2 style="font-family:'Playfair Display',serif;color:#1B5E20;margin:16px 0 10px">PAPER 1 — OBJECTIVES (50 Questions)</h2>`;
+
+  MCQ.forEach((q,i)=>{
+    const stuAns = mcqAnswers[i];
+    const corrAns = q.ans;
+    const letters=['A','B','C','D'];
+    html+=`<div class="print-q">
+      <strong>${i+1}. ${q.q}</strong><br>
+      ${q.opts.map((o,oi)=>`${letters[oi]}. ${o}${oi===corrAns?' ✓':''}`).join(' | ')}
+      ${stuAns!==undefined?`<br><em>Your answer: ${letters[stuAns]} | ${stuAns===corrAns?'✓ Correct':'✗ Wrong'}</em>`:'<br><em>Not answered</em>'}
+    </div>`;
+  });
+
+  html+=`<h2 style="font-family:'Playfair Display',serif;color:#1B5E20;margin:20px 0 10px">PAPER 2 — ESSAY</h2>`;
+  ESSAY_QUESTIONS.forEach(eq=>{
+    html+=`<div><strong>Question ${eq.num}</strong><br>`;
+    eq.parts.forEach(p=>{
+      html+=`<div class="print-q"><strong>${p.label}</strong> [${p.marks} marks]<br>${p.q}`;
+      const ans = essayAnswers[p.label];
+      if(ans) html+=`<br><em>Answer: ${ans}</em>`;
+      else html+=`<div class="print-blank"></div>`;
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+
+  html+=`<h2 style="font-family:'Playfair Display',serif;color:#1B5E20;margin:20px 0 10px">PAPER 3 — PRACTICAL WORK</h2>`;
+  PRACTICAL_QUESTIONS.forEach(pq=>{
+    html+=`<div><strong>${pq.num}: ${pq.title}</strong><br>`;
+    pq.parts.forEach(p=>{
+      html+=`<div class="print-q"><strong>${p.label}</strong> [${p.marks} marks]<br>${p.q}`;
+      const ans = practicalAnswers[p.label];
+      if(ans) html+=`<br><em>Answer: ${ans}</em>`;
+      else html+=`<div class="print-blank"></div>`;
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+
+  html+=`<div style="margin-top:20px;text-align:center;font-size:.8rem;color:#888">HangOut Publications · UPSA · Ghana · WASSCE 2024</div>`;
+  document.getElementById('print-section').innerHTML = html;
+}
+
+// ============================================================
+//  CALCULATOR
+// ============================================================
+function toggleCalc(){
+  document.getElementById('calculator').classList.toggle('open');
+}
+function calcNum(n){
+  if(calcExpr==='Error'||calcExpr==='0') calcExpr='';
+  calcExpr+=n;
+  document.getElementById('calc-display').textContent=calcExpr||'0';
+}
+function calcOp(op){
+  calcExpr+=op;
+  document.getElementById('calc-display').textContent=calcExpr;
+}
+function calcAC(){
+  calcExpr='';
+  document.getElementById('calc-display').textContent='0';
+}
+function calcSci(fn){
+  try{
+    let n=parseFloat(calcExpr);
+    let result;
+    switch(fn){
+      case 'sin': result=Math.sin(n*Math.PI/180); break;
+      case 'cos': result=Math.cos(n*Math.PI/180); break;
+      case 'tan': result=Math.tan(n*Math.PI/180); break;
+      case 'log': result=Math.log10(n); break;
+      case 'ln':  result=Math.log(n); break;
+      case 'x²':  result=n*n; break;
+      case 'xⁿ':  calcExpr+='**'; document.getElementById('calc-display').textContent=calcExpr; return;
+      case '1/x': result=1/n; break;
+    }
+    calcExpr=String(Math.round(result*1e10)/1e10);
+    document.getElementById('calc-display').textContent=calcExpr;
+  }catch(e){document.getElementById('calc-display').textContent='Error';calcExpr='';}
+}
+function calcEq(){
+  try{
+    const expr=calcExpr.replace(/÷/g,'/').replace(/×/g,'*').replace(/−/g,'-').replace(/√(\d+\.?\d*)/g,'Math.sqrt($1)').replace(/\*\*/g,'**');
+    let res=Function('"use strict";return('+expr+')')();
+    res=Math.round(res*1e10)/1e10;
+    calcExpr=String(res);
+    document.getElementById('calc-display').textContent=calcExpr;
+  }catch(e){document.getElementById('calc-display').textContent='Error';calcExpr='';}
+}
+
+// ============================================================
+//  PERIODIC TABLE
+// ============================================================
+function openPeriodic(){
+  document.getElementById('periodic-modal').classList.add('open');
+  if(!document.getElementById('pt-grid').children.length) buildPeriodicTable();
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function openFormulas(){
+  document.getElementById('formula-modal').classList.add('open');
+  if(!document.getElementById('formula-grid').children.length) buildFormulas();
+}
+
+const ELEMENTS = [
+  {num:1,sym:'H',name:'Hydrogen',mass:1.008,type:'nonmetal',col:1,row:1},
+  {num:2,sym:'He',name:'Helium',mass:4.003,type:'noble',col:18,row:1},
+  {num:3,sym:'Li',name:'Lithium',mass:6.941,type:'alkali',col:1,row:2},
+  {num:4,sym:'Be',name:'Beryllium',mass:9.012,type:'alkaline',col:2,row:2},
+  {num:5,sym:'B',name:'Boron',mass:10.81,type:'metalloid',col:13,row:2},
+  {num:6,sym:'C',name:'Carbon',mass:12.011,type:'nonmetal',col:14,row:2},
+  {num:7,sym:'N',name:'Nitrogen',mass:14.007,type:'nonmetal',col:15,row:2},
+  {num:8,sym:'O',name:'Oxygen',mass:15.999,type:'nonmetal',col:16,row:2},
+  {num:9,sym:'F',name:'Fluorine',mass:18.998,type:'halogen',col:17,row:2},
+  {num:10,sym:'Ne',name:'Neon',mass:20.18,type:'noble',col:18,row:2},
+  {num:11,sym:'Na',name:'Sodium',mass:22.99,type:'alkali',col:1,row:3},
+  {num:12,sym:'Mg',name:'Magnesium',mass:24.31,type:'alkaline',col:2,row:3},
+  {num:13,sym:'Al',name:'Aluminium',mass:26.98,type:'post',col:13,row:3},
+  {num:14,sym:'Si',name:'Silicon',mass:28.09,type:'metalloid',col:14,row:3},
+  {num:15,sym:'P',name:'Phosphorus',mass:30.97,type:'nonmetal',col:15,row:3},
+  {num:16,sym:'S',name:'Sulphur',mass:32.07,type:'nonmetal',col:16,row:3},
+  {num:17,sym:'Cl',name:'Chlorine',mass:35.45,type:'halogen',col:17,row:3},
+  {num:18,sym:'Ar',name:'Argon',mass:39.95,type:'noble',col:18,row:3},
+  {num:19,sym:'K',name:'Potassium',mass:39.1,type:'alkali',col:1,row:4},
+  {num:20,sym:'Ca',name:'Calcium',mass:40.08,type:'alkaline',col:2,row:4},
+  {num:26,sym:'Fe',name:'Iron',mass:55.85,type:'transition',col:8,row:4},
+  {num:29,sym:'Cu',name:'Copper',mass:63.55,type:'transition',col:11,row:4},
+  {num:30,sym:'Zn',name:'Zinc',mass:65.38,type:'transition',col:12,row:4},
+  {num:35,sym:'Br',name:'Bromine',mass:79.9,type:'halogen',col:17,row:4},
+  {num:36,sym:'Kr',name:'Krypton',mass:83.8,type:'noble',col:18,row:4},
+  {num:47,sym:'Ag',name:'Silver',mass:107.9,type:'transition',col:11,row:5},
+  {num:79,sym:'Au',name:'Gold',mass:197.0,type:'transition',col:11,row:6},
+  {num:80,sym:'Hg',name:'Mercury',mass:200.6,type:'transition',col:12,row:6},
+  {num:82,sym:'Pb',name:'Lead',mass:207.2,type:'post',col:14,row:6},
+];
+
+function buildPeriodicTable(){
+  const grid = document.getElementById('pt-grid');
+  grid.innerHTML='';
+  // Create 7x18 grid
+  const cells = {};
+  ELEMENTS.forEach(e=>{ cells[`${e.row}-${e.col}`]=e; });
+  for(let r=1;r<=7;r++){
+    for(let c=1;c<=18;c++){
+      const cell=document.createElement('div');
+      cell.className='pt-cell';
+      const el=cells[`${r}-${c}`];
+      if(el){
+        cell.className=`pt-cell ${el.type}`;
+        cell.innerHTML=`<div class="num">${el.num}</div><div class="sym">${el.sym}</div><div class="name">${el.name}</div><div class="num">${el.mass}</div>`;
+      }
+      grid.appendChild(cell);
+    }
+  }
+}
+
+// ============================================================
+//  FORMULA SHEET
+// ============================================================
+const FORMULAS = [
+  {cat:"Physics — Electricity",f:"P = IV\nP = I²R\nP = V²/R\nQ = It\nV = IR (Ohm's Law)\n1/R_eff = 1/R₁ + 1/R₂ (parallel)"},
+  {cat:"Physics — Mechanics",f:"v = u + at\ns = ut + ½at²\nv² = u² + 2as\nF = ma\nKE = ½mv²\nPE = mgh\nv = √(2gh)"},
+  {cat:"Physics — Waves & Light",f:"v = fλ\nAngle of incidence = Angle of reflection\nsnell: n₁sinθ₁ = n₂sinθ₂\nEM Spectrum: γ > X > UV > Vis > IR > MW > Radio"},
+  {cat:"Chemistry — Moles",f:"n = m/M\nn = CV\nC = n/V (mol/dm³)\nConc(g/dm³) = C × M\nPV = nRT"},
+  {cat:"Chemistry — pH & Reactions",f:"pH = -log[H⁺]\npH + pOH = 14\nSaponification: fat + NaOH → soap + glycerol\n2HCl + CaCO₃ → CaCl₂ + H₂O + CO₂↑"},
+  {cat:"Biology — Genetics",f:"Mendelian Ratio (F2): 3:1\nHardy-Weinberg: p² + 2pq + q² = 1\nMeiosis → gametes (n)\nMitosis → somatic cells (2n)"},
+  {cat:"Biology — Nutrition",f:"Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂\nRespiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP\nFood test: Fehling's → reducing sugars (brick-red)"},
+  {cat:"Agriculture",f:"Crop rotation benefits:\n1. Fixes nitrogen (legumes)\n2. Breaks pest cycle\n3. Improves soil structure\nBMI = weight(kg)/height²(m)\nAge of crop maturity varies by species"},
+  {cat:"Temperature Conversion",f:"°C = K − 273\nK = °C + 273\nExample: 161K = 161-273 = -112°C"},
+  {cat:"Constants",f:"g = 10 m/s²\nR = 8.314 J/mol/K\nAvogadro: 6.022×10²³\nSpeed of light: 3×10⁸ m/s\nCharge of electron: 1.6×10⁻¹⁹ C"},
+];
+
+function buildFormulas(){
+  const grid = document.getElementById('formula-grid');
+  grid.innerHTML = FORMULAS.map(f=>`
+    <div class="formula-card">
+      <h4>${f.cat}</h4>
+      <p>${f.f.replace(/\n/g,'<br>')}</p>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', ()=>{
+  // Set today's date in reg form
+  document.getElementById('reg-date').value = new Date().toISOString().split('T')[0];
+  // Password screen is first
+  document.getElementById('pw-screen').style.display='flex';
+});
+
+// Prevent printing during exam
+window.addEventListener('beforeprint', ()=>{
+  if(examPhase!=='done'){ window.stop(); securityViolation("Print attempt during exam"); }
+});
+</script>
+</body>
+</html>
